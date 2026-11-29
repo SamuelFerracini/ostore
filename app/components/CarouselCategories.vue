@@ -133,7 +133,7 @@ img {
 }
 
 .cat-pill {
-  @apply inline-flex shrink-0 items-center gap-1.5 min-h-[44px] px-4 rounded-full border text-[15px] font-medium whitespace-nowrap select-none transition active:scale-95;
+  @apply inline-flex shrink-0 items-center gap-1.5 min-h-[40px] lg:min-h-[44px] px-3.5 lg:px-4 rounded-full border text-[14px] lg:text-[15px] font-medium whitespace-nowrap select-none transition active:scale-95;
 }
 
 .cat-pill--idle {
