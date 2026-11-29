@@ -70,8 +70,12 @@ onBeforeUnmount(() => {
   if (observer) observer.disconnect();
 });
 
+// Ignore ?product=<id>: opening/closing the modal must not reset the list.
 watch(
-  () => route.query,
+  () => {
+    const { product, ...rest } = route.query;
+    return JSON.stringify(rest);
+  },
   () => {
     page.value = 1;
     productsData.value = [];
