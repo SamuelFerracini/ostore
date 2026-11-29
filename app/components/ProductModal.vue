@@ -239,7 +239,7 @@ watch(isOpen, async (open) => {
   } else {
     document.body.style.overflow = "";
     document.removeEventListener("keydown", onKeydown);
-    if (trigger && document.contains(trigger)) trigger.focus();
+    if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });
     trigger = null;
   }
 });

@@ -15,6 +15,7 @@ const promotionsPaused = computed(() =>
 );
 
 const { t, locale } = useLocale();
+const { isAdmin } = useAdmin();
 
 useHead({
   htmlAttrs: {
@@ -66,10 +67,13 @@ onBeforeUnmount(() => {
   <template v-else>
     <AdminBar />
     <AppHeader />
-    <main class="pb-[96px] lg:pb-0 min-h-[calc(100vh-220px)]">
+    <main
+      class="min-h-[calc(100vh-220px)]"
+      :class="{ 'pb-[96px] lg:pb-0': !isAdmin }"
+    >
       <NuxtPage />
     </main>
-    <AppFooter />
+    <AppFooter v-if="!isAdmin" />
     <ProductModal />
     <ConfirmDialog />
     <PosterBar />
