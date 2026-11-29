@@ -100,15 +100,15 @@ const searchPlaceholder = computed(() =>
   >
     <div class="h-1 bg-gold" aria-hidden="true"></div>
     <div
-      class="mx-auto flex max-w-[1440px] flex-wrap lg:flex-nowrap items-center gap-x-3 gap-y-2 px-4 lg:px-8 py-2.5 lg:py-3"
+      class="mx-auto flex max-w-[1440px] flex-wrap lg:flex-nowrap items-center gap-x-3 gap-y-1.5 px-4 lg:px-8 py-1.5 lg:py-3"
     >
       <NuxtLink
         :aria-label="t('header.homeAria')"
-        class="flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 shrink-0"
+        class="flex min-h-[44px] items-center gap-2 lg:gap-2.5 rounded-full lg:pr-2 shrink-0"
         to="/"
       >
         <svg
-          class="h-8 w-11 lg:h-9 lg:w-12 text-gold dark:text-night-gold"
+          class="h-7 w-10 max-[399px]:hidden lg:h-9 lg:w-12 text-gold dark:text-night-gold"
           viewBox="0 0 48 32"
           fill="none"
           stroke="currentColor"
@@ -126,11 +126,11 @@ const searchPlaceholder = computed(() =>
         </svg>
         <span class="flex flex-col leading-none">
           <span
-            class="font-display text-[26px] lg:text-[28px] font-semibold tracking-[0.01em] text-navy dark:text-night-text"
+            class="font-display text-[20px] min-[375px]:text-[22px] lg:text-[28px] font-semibold tracking-[0.01em] text-navy dark:text-night-text"
             >Nonlapan</span
           >
           <span
-            class="font-display italic font-medium text-[15px] -mt-0.5 text-gold-text dark:text-night-gold"
+            class="font-display italic font-medium text-[13px] min-[375px]:text-[14px] -mt-0.5 text-gold-text dark:text-night-gold"
             >Pre Order</span
           >
         </span>
@@ -142,7 +142,7 @@ const searchPlaceholder = computed(() =>
         <div
           v-if="showSearch"
           :class="[
-            'flex h-11 items-center rounded-full border pl-4 pr-1 transition-colors bg-field dark:bg-midnight',
+            'flex h-10 lg:h-11 items-center rounded-full border pl-4 pr-1 transition-colors bg-field dark:bg-midnight',
             suggestionMenu
               ? 'border-periwinkle'
               : 'border-sky dark:border-midnight-line hover:border-periwinkle',
@@ -184,7 +184,7 @@ const searchPlaceholder = computed(() =>
         </div>
       </div>
 
-      <nav class="ml-auto lg:ml-0 flex items-center gap-2 shrink-0" :aria-label="t('header.mainNav')">
+      <nav class="ml-auto lg:ml-0 flex items-center gap-1.5 sm:gap-2 shrink-0" :aria-label="t('header.mainNav')">
         <button
           type="button"
           class="flex h-11 min-w-[44px] items-center justify-center rounded-full border border-sky dark:border-midnight-line bg-white dark:bg-transparent px-2.5 text-sm font-semibold tracking-wide text-navy dark:text-night-text hover:border-periwinkle transition active:scale-95"
@@ -205,7 +205,7 @@ const searchPlaceholder = computed(() =>
         </NuxtLink>
         <NuxtLink
           to="/cart"
-          class="relative flex h-11 items-center gap-2 rounded-full bg-royal pl-3.5 pr-2.5 text-sm font-medium text-white hover:bg-royal-blue-600 dark:ring-1 dark:ring-periwinkle/60 dark:hover:bg-royal-blue-400 transition active:scale-95"
+          class="relative flex h-11 items-center gap-2 rounded-full bg-royal pl-3.5 pr-2.5 max-sm:w-11 max-sm:justify-center max-sm:px-0 text-sm font-medium text-white hover:bg-royal-blue-600 dark:ring-1 dark:ring-periwinkle/60 dark:hover:bg-royal-blue-400 transition active:scale-95"
           :class="cartCountAnimating ? 'cart-icon-shake' : ''"
           :aria-label="cartCount > 0 ? t('cart.navAria', { n: cartCount }) : t('cart.nav')"
         >
@@ -215,11 +215,11 @@ const searchPlaceholder = computed(() =>
             name="i-iconamoon-shopping-bag-bold"
             size="20"
           />
-          <span>{{ t("cart.nav") }}</span>
+          <span class="max-sm:hidden">{{ t("cart.nav") }}</span>
           <Transition name="badge">
               <span
                 v-if="cartCount > 0"
-                class="relative flex h-[22px] min-w-[22px]"
+                class="relative flex h-[22px] min-w-[22px] max-sm:absolute max-sm:-right-1 max-sm:-top-1"
               >
                 <span
                   v-if="cartCountAnimating"
@@ -240,7 +240,7 @@ const searchPlaceholder = computed(() =>
       v-if="showSearch"
       class="border-t border-gold-line/70 dark:border-midnight-line"
     >
-      <div class="mx-auto max-w-[1440px] py-2">
+      <div class="mx-auto max-w-[1440px] py-1.5 lg:py-2">
         <ButtonSelectCategory />
       </div>
     </div>

@@ -40,10 +40,10 @@ Claude in Chrome: open the app locally, resize to phone widths (320/375/414) and
 
 ## Done when
 
-- [ ] At 320–414px the header shows logo + actions on one row, search on the next, chips on the next, with no overflow or clipping.
+- [x] At 320–414px the header shows logo + actions on one row, search on the next, chips on the next, with no overflow or clipping.
 
-- [ ] Product cards below the header are fully visible on load.
+- [x] Product cards below the header are fully visible on load.
 
-- [ ] Desktop layout unchanged.
+- [x] Desktop layout unchanged.
 
-- [ ] Verified in Chrome in light and dark mode.
+- [x] Verified in Chrome in light and dark mode.
