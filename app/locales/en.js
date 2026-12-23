@@ -109,6 +109,7 @@ export default {
   "modal.nextPhoto": "Next photo",
   "modal.save": "Save {amount}",
   "modal.chooseSizeEu": "Choose size (EU) ·",
+  "modal.chooseSizeCm": "Choose size (cm) ·",
   "modal.notSelected": "none selected",
   "modal.sizeSoldOut": "Size {size}, sold out",
   "modal.available": "In stock",
