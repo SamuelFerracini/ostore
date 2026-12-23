@@ -109,7 +109,6 @@ export default {
   "modal.nextPhoto": "รูปถัดไป",
   "modal.save": "ประหยัด {amount}",
   "modal.chooseSizeEu": "เลือกไซส์ (EU) ·",
-  "modal.chooseSizeCm": "เลือกไซส์ (ซม.) ·",
   "modal.notSelected": "ยังไม่ได้เลือก",
   "modal.sizeSoldOut": "ไซส์ {size} หมด",
   "modal.available": "มีของ",

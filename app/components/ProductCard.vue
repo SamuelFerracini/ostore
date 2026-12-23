@@ -114,9 +114,6 @@ const isRing = (product) =>
   product.category === "rings" ||
   product.name?.includes("Ring");
 
-// Rings and bracelets come with sizes; the size is picked in the modal.
-const needsSize = (product) => isRing(product) || product.sizes?.length > 0;
-
 const availableSizes = (product) =>
   (product.sizes || []).filter((s) => s.available).length;
 
@@ -148,7 +145,7 @@ const metaLine = (product) => {
 
 const onCta = (product) => {
   if (isInCart(product.id)) return removeFromCart(product);
-  if (needsSize(product)) return openModal(product);
+  if (isRing(product)) return openModal(product);
   return addToCart(product);
 };
 </script>
@@ -354,7 +351,7 @@ const onCta = (product) => {
           {{ t("card.inCart") }}
         </button>
         <button
-          v-else-if="needsSize(product)"
+          v-else-if="isRing(product)"
           type="button"
           class="card-cta card-cta--size"
           @click="onCta(product)"

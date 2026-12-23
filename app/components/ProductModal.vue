@@ -132,7 +132,7 @@ const categoryLabel = computed(() => {
 });
 
 // ---- cart ---------------------------------------------------------------
-const needsSize = computed(() => sizes.value.length > 0);
+const needsSize = computed(() => isRing.value && sizes.value.length > 0);
 const lineKey = computed(() =>
   product.value
     ? selectedSize.value
@@ -423,10 +423,10 @@ onBeforeUnmount(() => {
                 {{ t("modal.save", { amount: fmt(saving) }) }}
               </p>
 
-              <fieldset v-if="needsSize" class="mt-6 border-0 p-0 m-0">
+              <fieldset v-if="isRing && sizes.length" class="mt-6 border-0 p-0 m-0">
                 <div class="flex items-baseline mb-3">
                   <legend class="text-sm font-semibold p-0">
-                    {{ isRing ? t("modal.chooseSizeEu") : t("modal.chooseSizeCm") }}
+                    {{ t("modal.chooseSizeEu") }}
                     {{ selectedSize ? t("common.size", { size: selectedSize }) : t("modal.notSelected") }}
                   </legend>
                 </div>
