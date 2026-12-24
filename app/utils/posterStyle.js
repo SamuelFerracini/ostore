@@ -2,6 +2,7 @@
 // values are read back. Pure JS with no Nuxt imports so node can test it.
 export const POSTER_FIELDS_KEY = "ostore_poster_fields";
 export const POSTER_STYLE_KEY = "ostore_poster_style";
+export const POSTER_ELEMENTS_KEY = "ostore_poster_elements";
 
 export const POSTER_SIZES = {
   feed: { width: 1080, height: 1350 },
@@ -38,6 +39,8 @@ export const posterFontWeight = (font, weight) =>
 export const posterFontFamily = (font) =>
   `"${POSTER_FONTS[font].name}", "IBM Plex Sans Thai", sans-serif`;
 
+export const WATERMARK_FONT = { font: "kanit", weight: "semibold" };
+
 // The product photos carry this background themselves. Any other tile colour
 // needs the see-through version of the photo.
 export const PHOTO_TILE_COLOR = "#f7f7f7";
@@ -58,13 +61,24 @@ export const POSTER_RANGES = {
   circleSize: { min: 40, max: 160, step: 5 },
   // %
   pictureOpacity: { min: 5, max: 100, step: 5 },
+  watermark: { min: 10, max: 60 },
+  watermarkOpacity: { min: 5, max: 100, step: 5 },
+  badge: { min: 16, max: 240 },
+  // % of the most rounded shape.
+  badgeRadius: { min: 0, max: 100, step: 5 },
+  // Width of a placed picture, % of the poster width.
+  picture: { min: 3, max: 100, step: 0.5 },
 };
+
+export const newPosterId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
 const choice = (value, options) => ({ value, ok: (v) => options.includes(v) });
 const color = (value) => ({
   value,
   ok: (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v),
 });
+const text = (value) => ({ value, ok: (v) => typeof v === "string" });
 const flag = (value) => ({ value, ok: (v) => typeof v === "boolean" });
 const range = (value, { min, max }) => ({
   value,
@@ -105,6 +119,43 @@ const STYLE_RULES = {
     picture: { value: null, ok: (v) => typeof v === "string" && v !== "" },
     pictureOpacity: range(100, POSTER_RANGES.pictureOpacity),
   },
+  // Repeated over the product photos.
+  watermark: {
+    on: flag(false),
+    text: text("FB: Nonlapan Saisuwan"),
+    color: color("#ffffff"),
+    opacity: range(50, POSTER_RANGES.watermarkOpacity),
+    size: range(22, POSTER_RANGES.watermark),
+  },
+};
+
+// Pictures and badges placed freely on the poster. x and y say how much of the
+// free space is left of and above the element: 0 touches the left or top edge,
+// 0.5 is centred, 1 touches the right or bottom edge. That keeps an element
+// inside the poster in every size.
+const PLACE_RULES = { x: range(0.5, { min: 0, max: 1 }), y: range(0.5, { min: 0, max: 1 }) };
+const ELEMENT_RULES = {
+  picture: {
+    // Id of the file in usePosterPictures.
+    picture: text(""),
+    name: text(""),
+    // Width divided by height.
+    ratio: { value: 1, ok: (v) => Number.isFinite(v) && v > 0 },
+    size: range(25, POSTER_RANGES.picture),
+    ...PLACE_RULES,
+  },
+  badge: {
+    text: text("โปรโมชั่นพิเศษ"),
+    font: choice("kanit", Object.keys(POSTER_FONTS)),
+    weight: choice("bold", POSTER_WEIGHTS),
+    size: range(44, POSTER_RANGES.badge),
+    color: color("#2e2428"),
+    // Without a fill it is plain free text.
+    filled: flag(true),
+    background: color("#ffd83d"),
+    radius: range(60, POSTER_RANGES.badgeRadius),
+    ...PLACE_RULES,
+  },
 };
 
 const parse = (json) => {
@@ -115,10 +166,14 @@ const parse = (json) => {
   }
 };
 
-// Both readers take the raw localStorage string (or null). A missing or
-// invalid value falls back to its own default and leaves the others alone.
-export const readPosterFields = (json) => {
-  const saved = parse(json);
+// Every value that is missing or invalid gets its own default.
+const check = (rules, saved) =>
+  Object.fromEntries(
+    Object.entries(rules).map(([key, { value, ok }]) => [key, ok(saved?.[key]) ? saved[key] : value]),
+  );
+
+// The check functions take parsed values and always return new plain objects.
+export const checkPosterFields = (saved) => {
   const fields = { ...DEFAULT_POSTER_FIELDS };
   for (const key of Object.keys(fields)) {
     if (typeof saved?.[key] === "string") fields[key] = saved[key];
@@ -127,17 +182,37 @@ export const readPosterFields = (json) => {
   return fields;
 };
 
-export const readPosterStyle = (json) => {
-  const saved = parse(json);
-  const style = {};
-  for (const [group, rules] of Object.entries(STYLE_RULES)) {
-    style[group] = {};
-    for (const [key, { value, ok }] of Object.entries(rules)) {
-      const v = saved?.[group]?.[key];
-      style[group][key] = ok(v) ? v : value;
-    }
-  }
-  return style;
+export const checkPosterStyle = (saved) =>
+  Object.fromEntries(
+    Object.entries(STYLE_RULES).map(([group, rules]) => [group, check(rules, saved?.[group])]),
+  );
+
+export const newPosterElement = (type, values) => ({
+  id: newPosterId(),
+  type,
+  ...check(ELEMENT_RULES[type], values),
+});
+
+// Bottom layer first. Entries that cannot be shown at all are left out.
+export const checkPosterElements = (saved) => {
+  const seen = new Set();
+  return (Array.isArray(saved) ? saved : [])
+    .filter(
+      (el) =>
+        el &&
+        typeof el.id === "string" &&
+        !seen.has(el.id) &&
+        Object.hasOwn(ELEMENT_RULES, el.type) &&
+        (el.type !== "picture" || (typeof el.picture === "string" && el.picture !== "")) &&
+        seen.add(el.id),
+    )
+    .map((el) => ({ id: el.id, type: el.type, ...check(ELEMENT_RULES[el.type], el) }));
 };
 
-export const defaultPosterStyle = () => readPosterStyle(null);
+// The readers take the raw localStorage string (or null). A missing or invalid
+// value falls back to its own default and leaves the others alone.
+export const readPosterFields = (json) => checkPosterFields(parse(json));
+export const readPosterStyle = (json) => checkPosterStyle(parse(json));
+export const readPosterElements = (json) => checkPosterElements(parse(json));
+
+export const defaultPosterStyle = () => checkPosterStyle(null);
