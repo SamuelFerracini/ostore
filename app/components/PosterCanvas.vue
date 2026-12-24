@@ -1,9 +1,25 @@
 <script setup>
 // The poster itself, rendered at full export size (e.g. 1080×1350).
 // The builder scales it down for preview and exports this node as PNG.
+// Fonts: the weights each font in POSTER_FONTS uses.
 import "@fontsource/kanit/400.css";
 import "@fontsource/kanit/600.css";
 import "@fontsource/kanit/800.css";
+import "@fontsource/mitr/400.css";
+import "@fontsource/mitr/600.css";
+import "@fontsource/mitr/700.css";
+import "@fontsource/sarabun/400.css";
+import "@fontsource/sarabun/600.css";
+import "@fontsource/sarabun/800.css";
+import "@fontsource/ibm-plex-sans-thai/400.css";
+import "@fontsource/ibm-plex-sans-thai/600.css";
+import "@fontsource/ibm-plex-sans-thai/700.css";
+import "@fontsource/noto-serif-thai/400.css";
+import "@fontsource/noto-serif-thai/600.css";
+import "@fontsource/noto-serif-thai/800.css";
+import "@fontsource/mali/400.css";
+import "@fontsource/mali/600.css";
+import "@fontsource/mali/700.css";
 
 const props = defineProps({
   items: { type: Array, default: () => [] },
@@ -13,92 +29,178 @@ const props = defineProps({
   credit: { type: String, default: "" },
   width: { type: Number, default: 1080 },
   height: { type: Number, default: 1350 },
+  // Fonts, colours, layout and background, as in defaultPosterStyle().
+  look: { type: Object, required: true },
 });
 
 const emit = defineEmits(["image-error"]);
 
 const isStory = computed(() => props.height / props.width > 1.5);
-const rows = computed(() => Math.max(1, Math.ceil(props.items.length / 3)));
-const cols = computed(() => Math.min(3, Math.max(1, props.items.length)));
 const labels = computed(() => props.items.map((item) => posterLabel(item)));
-// Reserve the same label height under every tile so rows stay aligned.
-const labelLines = computed(() =>
-  Math.max(1, ...labels.value.map((l) => l.split("\n").length)),
-);
 const footerText = computed(() => props.footer.trim());
+const overlap = computed(() => props.look.layout.pricePosition === "overlap");
 
-// More rows mean smaller tiles: shrink the price text and gaps with them.
-const density = computed(() => {
-  if (rows.value >= 5) return { label: 22, gap: 16 };
-  if (rows.value === 4) return { label: 24, gap: 20 };
-  if (rows.value === 3) return { label: 28, gap: 24 };
-  return { label: 32, gap: 28 };
+// Free space for the grid. Layout sizes, so the preview scale does not count.
+const stage = ref(null);
+const { width: stageWidth, height: stageHeight } = useElementSize(stage);
+
+const gridChoices = computed(() => ({
+  width: stageWidth.value,
+  count: props.items.length,
+  columns: props.look.layout.columns,
+  gapPct: props.look.layout.gap,
+  pricePct: props.look.price.size,
+}));
+const labelBox = computed(() => posterLabelBox(gridChoices.value));
+
+// Real size of the price labels, measured again when a font loads or a text,
+// size or font changes.
+const labelEls = ref([]);
+const labelWidth = ref(0);
+const labelLines = ref(1);
+const measureLabels = () => {
+  const line = labelBox.value.label * LABEL_LINE_HEIGHT;
+  const pad = overlap.value ? 2 * PILL_PAD_Y * labelBox.value.label : 0;
+  labelWidth.value = Math.max(0, ...labelEls.value.map((el) => el.offsetWidth));
+  labelLines.value = Math.max(
+    1,
+    ...labelEls.value.map((el) => Math.round((el.offsetHeight - pad) / line)),
+  );
+};
+let labelObserver;
+onMounted(() => {
+  labelObserver = new ResizeObserver(measureLabels);
+  watch(
+    () => [...labelEls.value],
+    (els) => {
+      labelObserver.disconnect();
+      els.forEach((el) => labelObserver.observe(el));
+    },
+    { immediate: true, flush: "post" },
+  );
+});
+onBeforeUnmount(() => labelObserver?.disconnect());
+
+const grid = computed(() =>
+  posterGrid({
+    ...gridChoices.value,
+    height: stageHeight.value,
+    overlap: overlap.value,
+    labelWidth: labelWidth.value,
+    labelLines: labelLines.value,
+  }),
+);
+
+const rootStyle = computed(() => {
+  const { layout, background, footer } = props.look;
+  const px = (n) => `${n}px`;
+  return {
+    width: px(props.width),
+    height: px(props.height),
+    "--bg": background.color,
+    "--circle-color": background.circleColor,
+    "--circle": px((grid.value.circle * background.circleSize) / 100),
+    "--tile-bg": layout.tileColor,
+    "--radius": px(layout.radius),
+    "--outline": footer.outlineColor,
+    "--tile": px(grid.value.tile),
+    "--slot": px(grid.value.slot),
+    "--slot-max": px(labelBox.value.slotMax),
+    "--gap": px(grid.value.gap),
+    "--grid-width": px(grid.value.gridWidth),
+    "--caption-height": px(grid.value.captionHeight),
+    "--caption-margin": px(grid.value.captionMargin),
+    "--caption-scale": grid.value.scale,
+    "--label-lh": LABEL_LINE_HEIGHT,
+    "--pill-pad": `${PILL_PAD_Y}em ${PILL_PAD_X}em`,
+  };
 });
 
-const rootStyle = computed(() => ({
-  width: `${props.width}px`,
-  height: `${props.height}px`,
-  "--rows": rows.value,
-  "--cols": cols.value,
-  "--label-lines": labelLines.value,
-  "--label-size": `${density.value.label}px`,
-  "--gap": `${density.value.gap}px`,
-}));
+const textStyle = (name) => {
+  const { font, weight, size, color, align } = props.look[name];
+  return {
+    fontFamily: posterFontFamily(font),
+    fontWeight: posterFontWeight(font, weight),
+    fontSize: `${name === "price" ? labelBox.value.label : size}px`,
+    color,
+    textAlign: align,
+  };
+};
+
+// The usual photos have their own light background. Another tile colour needs
+// the see-through photo; when that one does not load, show the usual photo.
+const noCutout = ref(new Set());
+const usesCutout = (item) =>
+  props.look.layout.tileColor.toLowerCase() !== PHOTO_TILE_COLOR &&
+  !noCutout.value.has(item.id) &&
+  cutoutImage(item.primaryImage) !== item.primaryImage;
+const photoSrc = (item) =>
+  posterImageSrc(usesCutout(item) ? cutoutImage(item.primaryImage) : item.primaryImage);
+const onPhotoError = (item) => {
+  if (usesCutout(item)) noCutout.value = new Set(noCutout.value).add(item.id);
+  else emit("image-error", item.id);
+};
 </script>
 
 <template>
   <div class="poster" :class="{ 'poster--story': isStory }" :style="rootStyle">
-    <p v-if="credit.trim()" class="poster__credit">{{ credit }}</p>
+    <p v-if="credit.trim()" class="poster__credit" :style="textStyle('credit')">{{ credit }}</p>
 
     <header class="poster__head">
-      <h1 v-if="title.trim()" class="poster__title">{{ title }}</h1>
-      <p v-if="subtitle.trim()" class="poster__subtitle">{{ subtitle }}</p>
+      <h1 v-if="title.trim()" class="poster__title" :style="textStyle('title')">{{ title }}</h1>
+      <p v-if="subtitle.trim()" class="poster__subtitle" :style="textStyle('subtitle')">
+        {{ subtitle }}
+      </p>
     </header>
 
-    <div class="poster__stage">
+    <div ref="stage" class="poster__stage">
       <div class="poster__grid">
-        <span class="poster__blob" aria-hidden="true" />
-        <figure v-for="(item, i) in items" :key="item.id" class="poster__item">
-          <div class="poster__tile">
+        <span v-if="look.background.circle" class="poster__blob" aria-hidden="true" />
+        <figure
+          v-for="(item, i) in items"
+          :key="item.id"
+          class="poster__item"
+          :class="`poster__item--${look.price.align}`"
+        >
+          <div class="poster__tile" :class="{ 'poster__tile--overlap': overlap }">
             <img
-              :src="posterImageSrc(item.primaryImage)"
+              :src="photoSrc(item)"
               :alt="item.name"
               crossorigin="anonymous"
               decoding="async"
-              @error="emit('image-error', item.id)"
+              @error="onPhotoError(item)"
             />
           </div>
-          <figcaption class="poster__price">{{ labels[i] }}</figcaption>
+          <figcaption class="poster__price" :style="textStyle('price')">
+            <span
+              ref="labelEls"
+              class="poster__label"
+              :class="{ 'poster__label--pill': overlap }"
+            >{{ labels[i] }}</span>
+          </figcaption>
         </figure>
       </div>
     </div>
 
-    <footer v-if="footerText" class="poster__footer">
-      <span class="poster__footer-stroke" aria-hidden="true">{{ footerText }}</span>
-      <span class="poster__footer-fill">{{ footerText }}</span>
+    <footer v-if="footerText" class="poster__footer" :style="textStyle('footer')">
+      <span v-if="look.footer.outline" class="poster__footer-stroke" aria-hidden="true">{{
+        footerText
+      }}</span>
+      <span :class="{ 'poster__footer-fill': look.footer.outline }">{{ footerText }}</span>
     </footer>
   </div>
 </template>
 
 <style scoped>
 .poster {
-  --ink: #2e2428;
-  --rose: #b5546e;
-  --blush: #fbe8ec;
-  --tile-bg: #fdf1f3;
   --pad-x: 64px;
-  --label-lh: 1.2;
-  --label-gap: 14px;
 
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   padding: 72px var(--pad-x) 60px;
-  background: #ffffff;
-  color: var(--ink);
-  font-family: "Kanit", "IBM Plex Sans Thai", sans-serif;
-  text-align: center;
+  background: var(--bg);
 }
 .poster--story {
   /* Keep text clear of Instagram's story chrome at the top and bottom. */
@@ -106,21 +208,22 @@ const rootStyle = computed(() => ({
   padding-bottom: 190px;
 }
 
+/* Sits in the top padding. The margins and one line of 24px text add up to
+   zero, so only a larger or longer credit pushes the title down. */
 .poster__credit {
-  position: absolute;
-  top: 28px;
-  right: 36px;
-  margin: 0;
-  font-size: 24px;
-  font-weight: 400;
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin: -44px -28px 15.2px;
   line-height: 1.2;
-  color: #7a6a70;
+  overflow-wrap: break-word;
 }
 .poster--story .poster__credit {
-  top: 120px;
+  margin-top: -50px;
+  margin-bottom: 21.2px;
 }
 
-/* Text sits above the pink circle when the circle reaches past the grid. */
+/* Text sits above the circle when the circle reaches past the grid. */
 .poster__head {
   position: relative;
   z-index: 2;
@@ -128,77 +231,68 @@ const rootStyle = computed(() => ({
 }
 .poster__title {
   margin: 0;
-  font-size: 92px;
-  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.01em;
-  color: var(--ink);
   white-space: pre-line;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 .poster__subtitle {
   margin: 14px 0 0;
-  font-size: 40px;
-  font-weight: 600;
   line-height: 1.2;
-  color: var(--rose);
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
 .poster__stage {
   position: relative;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   margin: 36px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  container-type: size;
-  /* One tile edge: limited by the width of 3 columns and by the height of all rows. */
-  --label-h: calc(var(--label-size) * var(--label-lh) * var(--label-lines) + var(--label-gap));
-  --tile: min(
-    (100cqw - 2 * var(--gap)) / 3,
-    (100cqh - var(--rows) * var(--label-h) - (var(--rows) - 1) * var(--gap)) / var(--rows)
-  );
 }
 
-/* Wrapping flex row, 3 tiles wide, so a short last row stays centred. */
+/* Wrapping flex row, one poster row wide, so a short last row stays centred.
+   The extra tenth of a pixel keeps rounding from pushing a tile to the next row. */
 .poster__grid {
   position: relative;
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap);
-  width: calc(var(--cols) * var(--tile) + (var(--cols) - 1) * var(--gap));
+  width: calc(var(--grid-width) + 0.1px);
 }
 
-/* The soft pink circle sits behind the grid and grows with it. */
+/* The soft circle sits behind the grid and grows with it. */
 .poster__blob {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: 0;
-  width: max(
-    calc((3 * var(--tile) + 2 * var(--gap)) * 1.06),
-    calc(var(--rows) * (var(--tile) + var(--label-h) + var(--gap)) * 1.06)
-  );
+  width: var(--circle);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--blush);
+  background: var(--circle-color);
   transform: translate(-50%, -50%);
 }
 
 .poster__item {
   position: relative;
   z-index: 1;
-  width: var(--tile);
+  display: flex;
+  flex-direction: column;
+  width: var(--slot);
   margin: 0;
 }
 .poster__tile {
+  flex: none;
   width: var(--tile);
   height: var(--tile);
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: var(--tile-bg);
 }
 .poster__tile img {
@@ -208,15 +302,54 @@ const rootStyle = computed(() => ({
   /* Product shots are 3:4 with empty margin top and bottom: crop that. */
   object-fit: cover;
 }
+
+/* Crop more from the top, so the price covers less of the product. */
+.poster__tile--overlap img {
+  object-position: 50% 72%;
+}
+
+/* Every caption gets the same height, so rows stay aligned. */
 .poster__price {
-  min-height: calc(var(--label-size) * var(--label-lh) * var(--label-lines));
-  margin-top: var(--label-gap);
-  font-size: var(--label-size);
-  font-weight: 600;
+  position: relative;
+  display: flex;
+  height: var(--caption-height);
+  margin-top: var(--caption-margin);
   line-height: var(--label-lh);
-  color: var(--ink);
-  white-space: pre-line;
   font-variant-numeric: tabular-nums;
+}
+/* Laid out at full size and shrunk with a transform, so its measured size
+   does not depend on how far the grid had to shrink it. */
+.poster__label {
+  flex: none;
+  align-self: flex-start;
+  width: max-content;
+  max-width: var(--slot-max);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  transform: scale(var(--caption-scale));
+  transform-origin: top;
+}
+/* Partly on the photo, partly on the background: a pill keeps it readable. */
+.poster__label--pill {
+  padding: var(--pill-pad);
+  border-radius: 0.8em;
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgba(46, 36, 40, 0.16);
+}
+.poster__item--left {
+  align-items: flex-start;
+}
+.poster__item--left .poster__label {
+  transform-origin: top left;
+}
+.poster__item--center {
+  align-items: center;
+}
+.poster__item--right {
+  align-items: flex-end;
+}
+.poster__item--right .poster__label {
+  transform-origin: top right;
 }
 
 /* Outlined footer: a thick stroked copy under a plain fill copy, so the
@@ -225,19 +358,17 @@ const rootStyle = computed(() => ({
   position: relative;
   z-index: 2;
   flex: none;
-  font-size: 50px;
-  font-weight: 800;
   line-height: 1.22;
   white-space: pre-line;
+  overflow-wrap: break-word;
 }
 .poster__footer-stroke {
   display: block;
-  color: var(--rose);
-  -webkit-text-stroke: 12px var(--rose);
+  color: var(--outline);
+  -webkit-text-stroke: 0.24em var(--outline);
 }
 .poster__footer-fill {
   position: absolute;
   inset: 0;
-  color: #ffffff;
 }
 </style>

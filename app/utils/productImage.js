@@ -22,3 +22,10 @@ export const resizeImage = (src, { w, h } = {}) => {
   if (h) url.searchParams.set("sh", String(Math.round(h)));
   return url.toString();
 };
+
+// The same product photo with a see-through background, for a poster tile in
+// another colour. The CDN keeps a PNG beside each JPG. Other URLs pass through.
+export const cutoutImage = (src) => {
+  if (typeof src !== "string" || !DW_IMAGE.test(src)) return src;
+  return src.replace(/\.jpg(\?.*)?$/, ".png?sfrm=png&sw=1000");
+};
