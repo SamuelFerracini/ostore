@@ -50,6 +50,62 @@ onMounted(() => {
 watch(fields, () => save(POSTER_FIELDS_KEY, fields));
 watch(look, () => save(POSTER_STYLE_KEY, look));
 
+// Background picture: the look keeps its id, the browser database the file.
+const { savePicture, loadPicture, removePicture } = usePosterPictures();
+const pictureUrl = ref("");
+const pictureError = ref("");
+const pictureSaving = ref(false);
+const pictureInput = ref(null);
+
+const showPicture = (blob) => {
+  if (pictureUrl.value) URL.revokeObjectURL(pictureUrl.value);
+  pictureUrl.value = blob ? URL.createObjectURL(blob) : "";
+};
+
+watch(
+  () => look.background.picture,
+  async (id) => {
+    let blob = null;
+    let gone = false;
+    try {
+      if (id) blob = await loadPicture(id);
+      gone = !!id && !blob;
+    } catch (e) {
+      pictureError.value = "failed";
+    }
+    // The choice can change while the picture loads.
+    if (id !== look.background.picture) return;
+    showPicture(blob);
+    if (gone) look.background.picture = null; // the browser cleared it
+  },
+);
+onBeforeUnmount(() => showPicture(null));
+
+const dropPicture = () => {
+  const id = look.background.picture;
+  look.background.picture = null;
+  pictureError.value = "";
+  // Nothing points at the file any more, so a failed delete is harmless.
+  if (id) removePicture(id).catch(() => {});
+};
+
+const onPicturePicked = async (event) => {
+  const file = event.target.files?.[0];
+  event.target.value = ""; // let the same file be picked again
+  if (!file) return;
+  pictureSaving.value = true;
+  pictureError.value = "";
+  try {
+    const id = await savePicture(file);
+    dropPicture();
+    look.background.picture = id;
+  } catch (e) {
+    pictureError.value = e.code || "failed";
+  } finally {
+    pictureSaving.value = false;
+  }
+};
+
 const resetStyle = async () => {
   const ok = await confirm({
     title: t("poster.resetTitle"),
@@ -57,6 +113,7 @@ const resetStyle = async () => {
     confirmLabel: t("poster.reset"),
   });
   if (!ok) return;
+  dropPicture();
   Object.assign(look, defaultPosterStyle());
 };
 
@@ -285,6 +342,52 @@ const download = async () => {
                 />
               </template>
             </div>
+            <div class="flex flex-col gap-2">
+              <span class="field__label">{{ t("poster.picture") }}</span>
+              <div class="flex items-center gap-3">
+                <img v-if="pictureUrl" :src="pictureUrl" alt="" class="h-14 w-14 flex-none rounded-xl object-cover" />
+                <button
+                  type="button"
+                  class="btn btn--line flex-1"
+                  :disabled="pictureSaving"
+                  @click="pictureInput.click()"
+                >
+                  {{
+                    pictureSaving
+                      ? t("poster.pictureSaving")
+                      : look.background.picture
+                        ? t("poster.pictureReplace")
+                        : t("poster.pictureAdd")
+                  }}
+                </button>
+                <button
+                  v-if="look.background.picture"
+                  type="button"
+                  class="icon-btn icon-btn--remove h-11 w-11"
+                  :aria-label="t('poster.pictureRemove')"
+                  @click="dropPicture"
+                >
+                  <UIcon name="i-heroicons-x-mark-20-solid" size="20" />
+                </button>
+              </div>
+              <input
+                ref="pictureInput"
+                type="file"
+                class="hidden"
+                :accept="PICTURE_TYPES.join(',')"
+                @change="onPicturePicked"
+              />
+              <p v-if="pictureError" class="preview-error" role="alert">
+                {{ t(`poster.picture.${pictureError}`) }}
+              </p>
+              <p v-else class="field__hint">{{ t("poster.pictureHint") }}</p>
+              <PosterRange
+                v-if="look.background.picture"
+                v-model="look.background.pictureOpacity"
+                :label="t('poster.pictureOpacity')"
+                :range="POSTER_RANGES.pictureOpacity"
+              />
+            </div>
           </div>
         </PosterSection>
 
@@ -406,6 +509,7 @@ const download = async () => {
                   :width="size.width"
                   :height="size.height"
                   :look="look"
+                  :picture="pictureUrl"
                   @image-error="onImageError"
                 />
               </ClientOnly>
@@ -539,6 +643,9 @@ const download = async () => {
 }
 .btn--gold {
   @apply mt-1 bg-gold text-navy hover:bg-gold-light;
+}
+.btn--line {
+  @apply border border-gold-line text-navy hover:bg-mist dark:border-midnight-line dark:text-night-text dark:hover:bg-midnight;
 }
 .btn--navy {
   @apply bg-navy text-gold-light hover:bg-royal dark:bg-gold dark:text-navy dark:hover:bg-gold-light;

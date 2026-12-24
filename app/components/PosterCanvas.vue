@@ -31,6 +31,8 @@ const props = defineProps({
   height: { type: Number, default: 1350 },
   // Fonts, colours, layout and background, as in defaultPosterStyle().
   look: { type: Object, required: true },
+  // URL of the uploaded background picture.
+  picture: { type: String, default: "" },
 });
 
 const emit = defineEmits(["image-error"]);
@@ -144,6 +146,14 @@ const onPhotoError = (item) => {
 
 <template>
   <div class="poster" :class="{ 'poster--story': isStory }" :style="rootStyle">
+    <img
+      v-if="picture"
+      :src="picture"
+      alt=""
+      class="poster__picture"
+      :style="{ opacity: look.background.pictureOpacity / 100 }"
+    />
+
     <p v-if="credit.trim()" class="poster__credit" :style="textStyle('credit')">{{ credit }}</p>
 
     <header class="poster__head">
@@ -206,6 +216,15 @@ const onPhotoError = (item) => {
   /* Keep text clear of Instagram's story chrome at the top and bottom. */
   padding-top: 170px;
   padding-bottom: 190px;
+}
+
+.poster__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
 }
 
 /* Sits in the top padding. The margins and one line of 24px text add up to

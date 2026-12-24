@@ -31,7 +31,7 @@ test("a full saved style is read back unchanged", () => {
   Object.assign(style.title, { font: "mali", weight: "regular", size: 60, color: "#00FF00", align: "left" });
   Object.assign(style.footer, { outline: false, outlineColor: "#123456" });
   Object.assign(style.layout, { columns: 4, gap: 0, radius: 0, tileColor: "#abcdef", pricePosition: "overlap" });
-  Object.assign(style.background, { color: "#000000", circle: false });
+  Object.assign(style.background, { color: "#000000", circle: false, picture: "id-1", pictureOpacity: 40 });
   assert.deepEqual(readPosterStyle(JSON.stringify(style)), style);
 });
 
@@ -41,7 +41,7 @@ test("each invalid style value falls back alone", () => {
     price: { size: "100" },
     footer: { outline: "no" },
     layout: { columns: 7, gap: -1, radius: null, pricePosition: "overlap" },
-    background: { circle: 0, circleSize: 50 },
+    background: { circle: 0, circleSize: 50, picture: 12 },
   };
   const want = defaultPosterStyle();
   want.title.align = "left";

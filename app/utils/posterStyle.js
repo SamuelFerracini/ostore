@@ -56,6 +56,8 @@ export const POSTER_RANGES = {
   radius: { min: 0, max: 160, step: 4 },
   // % of the automatic circle.
   circleSize: { min: 40, max: 160, step: 5 },
+  // %
+  pictureOpacity: { min: 5, max: 100, step: 5 },
 };
 
 const choice = (value, options) => ({ value, ok: (v) => options.includes(v) });
@@ -99,6 +101,9 @@ const STYLE_RULES = {
     circle: flag(true),
     circleColor: color("#fbe8ec"),
     circleSize: range(100, POSTER_RANGES.circleSize),
+    // Id of the uploaded picture in usePosterPictures, or null.
+    picture: { value: null, ok: (v) => typeof v === "string" && v !== "" },
+    pictureOpacity: range(100, POSTER_RANGES.pictureOpacity),
   },
 };
 
