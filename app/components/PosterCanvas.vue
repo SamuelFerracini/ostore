@@ -33,9 +33,14 @@ const props = defineProps({
   look: { type: Object, required: true },
   // URL of the uploaded background picture.
   picture: { type: String, default: "" },
+  // Placed pictures and badges, bottom layer first.
+  elements: { type: Array, default: () => [] },
+  // Picture id: URL.
+  pictureUrls: { type: Object, default: () => ({}) },
 });
 
-const emit = defineEmits(["image-error"]);
+// measure: { element id: { width, height } }, before any shrinking to fit.
+const emit = defineEmits(["image-error", "measure"]);
 
 const isStory = computed(() => props.height / props.width > 1.5);
 const labels = computed(() => props.items.map((item) => posterLabel(item)));
@@ -92,6 +97,80 @@ const grid = computed(() =>
     labelLines: labelLines.value,
   }),
 );
+
+const watermark = computed(() => {
+  const { on, text, color, opacity, size } = props.look.watermark;
+  const lines = on ? watermarkText({ text, size, tile: grid.value.tile }) : "";
+  return {
+    lines,
+    style: {
+      color,
+      opacity: opacity / 100,
+      fontFamily: posterFontFamily(WATERMARK_FONT.font),
+      fontWeight: posterFontWeight(WATERMARK_FONT.font, WATERMARK_FONT.weight),
+      fontSize: `${size}px`,
+      lineHeight: WATERMARK_LINE_HEIGHT,
+    },
+  };
+});
+
+// Pictures and badges. The real size of a badge depends on its font and text,
+// so measure what is drawn.
+const posterSize = computed(() => ({ width: props.width, height: props.height }));
+const shownElements = computed(() =>
+  props.elements.filter((el) => (el.type === "badge" ? el.text.trim() : props.pictureUrls[el.picture])),
+);
+const elementEls = ref([]);
+const boxes = shallowRef({});
+const measureElements = () => {
+  boxes.value = Object.fromEntries(
+    elementEls.value.map((el) => [
+      el.dataset.id,
+      { width: el.offsetWidth, height: el.offsetHeight },
+    ]),
+  );
+  emit("measure", boxes.value);
+};
+let elementObserver;
+onMounted(() => {
+  elementObserver = new ResizeObserver(measureElements);
+  watch(
+    () => [...elementEls.value],
+    (els) => {
+      elementObserver.disconnect();
+      els.forEach((el) => elementObserver.observe(el, { box: "border-box" }));
+      measureElements();
+    },
+    { immediate: true, flush: "post" },
+  );
+});
+onBeforeUnmount(() => elementObserver?.disconnect());
+
+// The same place as elementFrame(), but right before the size is measured too.
+const elementStyle = (el) => {
+  const [x, y] = [el.x * 100, el.y * 100];
+  const placed = {
+    left: `${x}%`,
+    top: `${y}%`,
+    transform: `scale(${elementFit(boxes.value[el.id], posterSize.value)}) translate(${-x}%, ${-y}%)`,
+  };
+  if (el.type === "picture") {
+    const { width, height } = pictureBox(el, posterSize.value);
+    return { ...placed, width: `${width}px`, height: `${height}px` };
+  }
+  return {
+    ...placed,
+    fontFamily: posterFontFamily(el.font),
+    fontWeight: posterFontWeight(el.font, el.weight),
+    fontSize: `${el.size}px`,
+    color: el.color,
+    ...(el.filled && {
+      padding: "0.32em 0.7em",
+      background: el.background,
+      borderRadius: `${el.radius / 100}em`,
+    }),
+  };
+};
 
 const rootStyle = computed(() => {
   const { layout, background, footer } = props.look;
@@ -180,6 +259,12 @@ const onPhotoError = (item) => {
               decoding="async"
               @error="onPhotoError(item)"
             />
+            <span
+              v-if="watermark.lines"
+              class="poster__watermark"
+              :style="watermark.style"
+              aria-hidden="true"
+            >{{ watermark.lines }}</span>
           </div>
           <figcaption class="poster__price" :style="textStyle('price')">
             <span
@@ -198,6 +283,25 @@ const onPhotoError = (item) => {
       }}</span>
       <span :class="{ 'poster__footer-fill': look.footer.outline }">{{ footerText }}</span>
     </footer>
+
+    <template v-for="el in shownElements" :key="el.id">
+      <img
+        v-if="el.type === 'picture'"
+        ref="elementEls"
+        :data-id="el.id"
+        :src="pictureUrls[el.picture]"
+        :alt="el.name"
+        class="poster__element"
+        :style="elementStyle(el)"
+      />
+      <span
+        v-else
+        ref="elementEls"
+        :data-id="el.id"
+        class="poster__element poster__badge"
+        :style="elementStyle(el)"
+      >{{ el.text.trim() }}</span>
+    </template>
   </div>
 </template>
 
@@ -307,6 +411,7 @@ const onPhotoError = (item) => {
   margin: 0;
 }
 .poster__tile {
+  position: relative;
   flex: none;
   width: var(--tile);
   height: var(--tile);
@@ -325,6 +430,17 @@ const onPhotoError = (item) => {
 /* Crop more from the top, so the price covers less of the product. */
 .poster__tile--overlap img {
   object-position: 50% 72%;
+}
+
+/* Above the photo, below the price, cut off at the tile's edge. */
+.poster__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  text-align: center;
+  white-space: pre;
+  transform: translate(-50%, -50%) rotate(-28deg);
 }
 
 /* Every caption gets the same height, so rows stay aligned. */
@@ -389,5 +505,21 @@ const onPhotoError = (item) => {
 .poster__footer-fill {
   position: absolute;
   inset: 0;
+}
+
+/* Placed pictures and badges, above everything else. */
+.poster__element {
+  position: absolute;
+  z-index: 3;
+  max-width: none;
+  transform-origin: 0 0;
+}
+.poster__badge {
+  width: max-content;
+  max-width: 100%;
+  line-height: 1.3;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -4,6 +4,8 @@ const props = defineProps({
   // Which text: a key of POSTER_RANGES and of the saved style.
   name: { type: String, required: true },
   label: { type: String, required: true },
+  // Whether the text can be aligned.
+  align: { type: Boolean, default: true },
 });
 // The reactive style group itself: its values are changed in place.
 const look = defineModel({ type: Object, required: true });
@@ -55,7 +57,7 @@ const fontStyle = (font, weight = "semibold") => ({
         </template>
       </PosterChoice>
       <PosterChoice v-model="look.weight" :legend="t('poster.weight')" :options="weights" />
-      <PosterChoice v-model="look.align" :legend="t('poster.align')" :options="aligns" />
+      <PosterChoice v-if="align" v-model="look.align" :legend="t('poster.align')" :options="aligns" />
       <PosterRange
         v-model="look.size"
         :label="t('poster.textSize')"

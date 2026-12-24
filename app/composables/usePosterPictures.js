@@ -68,7 +68,7 @@ export const usePosterPictures = () => {
   // Store an uploaded file. Resolves to its id, rejects with a `code`.
   const savePicture = async (file) => {
     const blob = await shrink(file);
-    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    const id = newPosterId();
     await run("readwrite", (store) => store.put(blob, id));
     return id;
   };

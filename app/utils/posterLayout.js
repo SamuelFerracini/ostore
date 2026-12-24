@@ -67,3 +67,19 @@ export const posterGrid = ({ height, columns, overlap, labelWidth, labelLines, .
     circle: 1.06 * Math.max(gridWidth, rows * (tile + scale * (below + gap))),
   };
 };
+
+export const WATERMARK_LINE_HEIGHT = 2.4;
+// Lines of repeated text, long enough to cover a square tile when tilted.
+// Centred, every second line has one more copy, so the copies are staggered.
+export const watermarkText = ({ text, size, tile }) => {
+  const mark = text.trim();
+  if (!mark || !(tile > 0)) return "";
+  const gap = "\u00a0".repeat(5);
+  const cover = Math.SQRT2 * tile;
+  const lines = Math.ceil(cover / (size * WATERMARK_LINE_HEIGHT)) + 1;
+  // 0.25em per character is less than any bundled font takes.
+  const copies = Math.ceil(cover / (size * 0.25 * (mark.length + gap.length))) + 1;
+  return Array.from({ length: lines }, (_, i) =>
+    Array(copies + (i % 2)).fill(mark).join(gap),
+  ).join("\n");
+};
