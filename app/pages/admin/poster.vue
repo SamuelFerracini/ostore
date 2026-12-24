@@ -18,92 +18,29 @@ watch(isAdmin, (on) => {
   if (!on) navigateTo("/");
 });
 
-// Texts, size and look, remembered between visits.
-const fields = reactive({ ...DEFAULT_POSTER_FIELDS });
-const look = reactive(defaultPosterStyle());
-const settingsLoaded = ref(false);
-const saveFailed = ref(false);
+const work = usePosterWork();
+const {
+  fields,
+  look,
+  elements,
+  saveFailed,
+  pictureUrls,
+  pictureSaving,
+  pictureErrors,
+  picturesReady,
+  dropBackground,
+  setBackground,
+  selected,
+  removeElement,
+  resetLook,
+} = work;
 
-const readSaved = (key) => {
-  try {
-    return localStorage.getItem(key);
-  } catch (e) {
-    return null; // storage blocked
-  }
-};
-const save = (key, value) => {
-  if (!settingsLoaded.value) return;
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    saveFailed.value = false;
-  } catch (e) {
-    saveFailed.value = true; // storage blocked or full
-  }
-};
-
-onMounted(() => {
-  Object.assign(fields, readPosterFields(readSaved(POSTER_FIELDS_KEY)));
-  Object.assign(look, readPosterStyle(readSaved(POSTER_STYLE_KEY)));
-  settingsLoaded.value = true;
-});
-
-watch(fields, () => save(POSTER_FIELDS_KEY, fields));
-watch(look, () => save(POSTER_STYLE_KEY, look));
-
-// Background picture: the look keeps its id, the browser database the file.
-const { savePicture, loadPicture, removePicture } = usePosterPictures();
-const pictureUrl = ref("");
-const pictureError = ref("");
-const pictureSaving = ref(false);
+const backgroundUrl = computed(() => pictureUrls.value[look.background.picture] || "");
 const pictureInput = ref(null);
-
-const showPicture = (blob) => {
-  if (pictureUrl.value) URL.revokeObjectURL(pictureUrl.value);
-  pictureUrl.value = blob ? URL.createObjectURL(blob) : "";
-};
-
-watch(
-  () => look.background.picture,
-  async (id) => {
-    let blob = null;
-    let gone = false;
-    try {
-      if (id) blob = await loadPicture(id);
-      gone = !!id && !blob;
-    } catch (e) {
-      pictureError.value = "failed";
-    }
-    // The choice can change while the picture loads.
-    if (id !== look.background.picture) return;
-    showPicture(blob);
-    if (gone) look.background.picture = null; // the browser cleared it
-  },
-);
-onBeforeUnmount(() => showPicture(null));
-
-const dropPicture = () => {
-  const id = look.background.picture;
-  look.background.picture = null;
-  pictureError.value = "";
-  // Nothing points at the file any more, so a failed delete is harmless.
-  if (id) removePicture(id).catch(() => {});
-};
-
-const onPicturePicked = async (event) => {
+const onPicturePicked = (event) => {
   const file = event.target.files?.[0];
   event.target.value = ""; // let the same file be picked again
-  if (!file) return;
-  pictureSaving.value = true;
-  pictureError.value = "";
-  try {
-    const id = await savePicture(file);
-    dropPicture();
-    look.background.picture = id;
-  } catch (e) {
-    pictureError.value = e.code || "failed";
-  } finally {
-    pictureSaving.value = false;
-  }
+  if (file) setBackground(file);
 };
 
 const resetStyle = async () => {
@@ -112,9 +49,22 @@ const resetStyle = async () => {
     message: t("poster.resetMessage"),
     confirmLabel: t("poster.reset"),
   });
-  if (!ok) return;
-  dropPicture();
-  Object.assign(look, defaultPosterStyle());
+  if (ok) resetLook();
+};
+
+// Pictures and badges on the preview.
+const boxes = shallowRef({});
+const elementsSection = ref(null);
+const changeElement = (id, values) => {
+  const el = elements.value.find((e) => e.id === id);
+  if (el) Object.assign(el, values);
+};
+// Selecting one on the preview shows its settings.
+watch(selected, (id) => {
+  if (id && elementsSection.value) elementsSection.value.$el.open = true;
+});
+const onPreviewClick = (event) => {
+  if (!event.target.closest("[data-element]")) selected.value = null;
 };
 
 const choices = (values, key) => values.map((value) => ({ value, label: t(`${key}.${value}`) }));
@@ -169,10 +119,14 @@ const exportError = ref("");
 const waitForAssets = async (root) => {
   await document.fonts.ready;
   // Thai, Latin, digits and the baht sign, plus every letter on this poster.
-  const sample = `ก฿ 0123 Aa ${root.textContent}`;
-  const inUse = ["title", "subtitle", "price", "footer", "credit"].map(
-    (name) =>
-      `${posterFontWeight(look[name].font, look[name].weight)} 40px "${POSTER_FONTS[look[name].font].name}"`,
+  const sample = [...new Set(`ก฿ 0123 Aa ${root.textContent}`)].join("");
+  const texts = [
+    ...["title", "subtitle", "price", "footer", "credit"].map((name) => look[name]),
+    ...elements.value.filter((el) => el.type === "badge"),
+    ...(look.watermark.on ? [WATERMARK_FONT] : []),
+  ];
+  const inUse = texts.map(
+    ({ font, weight }) => `${posterFontWeight(font, weight)} 40px "${POSTER_FONTS[font].name}"`,
   );
   await Promise.all([...new Set(inUse)].map((font) => document.fonts.load(font, sample)));
   const imgs = [...root.querySelectorAll("img")];
@@ -198,6 +152,10 @@ const download = async () => {
   exporting.value = true;
   exportError.value = "";
   try {
+    if (!(await picturesReady())) {
+      exportError.value = t("poster.picture.failed");
+      return;
+    }
     const missing = await waitForAssets(node);
     if (missing) {
       exportError.value = t("poster.imagesFailed", { n: missing });
@@ -210,9 +168,12 @@ const download = async () => {
       type: "image/png",
       backgroundColor: look.background.color,
       // The copy gets each computed width cut to two decimals, which can push
-      // the last word of a price onto a second line. Let labels size themselves.
+      // the last word of a price or badge onto a second line. Let them size
+      // themselves.
       onCloneEachNode: (el) => {
-        if (el.classList?.contains("poster__label")) el.style.width = "max-content";
+        if (el.classList?.contains("poster__label") || el.classList?.contains("poster__badge")) {
+          el.style.width = "max-content";
+        }
       },
     });
     const url = URL.createObjectURL(blob);
@@ -345,15 +306,15 @@ const download = async () => {
             <div class="flex flex-col gap-2">
               <span class="field__label">{{ t("poster.picture") }}</span>
               <div class="flex items-center gap-3">
-                <img v-if="pictureUrl" :src="pictureUrl" alt="" class="h-14 w-14 flex-none rounded-xl object-cover" />
+                <img v-if="backgroundUrl" :src="backgroundUrl" alt="" class="h-14 w-14 flex-none rounded-xl object-cover" />
                 <button
                   type="button"
                   class="btn btn--line flex-1"
-                  :disabled="pictureSaving"
+                  :disabled="!!pictureSaving"
                   @click="pictureInput.click()"
                 >
                   {{
-                    pictureSaving
+                    pictureSaving === "background"
                       ? t("poster.pictureSaving")
                       : look.background.picture
                         ? t("poster.pictureReplace")
@@ -365,7 +326,7 @@ const download = async () => {
                   type="button"
                   class="icon-btn icon-btn--remove h-11 w-11"
                   :aria-label="t('poster.pictureRemove')"
-                  @click="dropPicture"
+                  @click="dropBackground"
                 >
                   <UIcon name="i-heroicons-x-mark-20-solid" size="20" />
                 </button>
@@ -377,8 +338,8 @@ const download = async () => {
                 :accept="PICTURE_TYPES.join(',')"
                 @change="onPicturePicked"
               />
-              <p v-if="pictureError" class="preview-error" role="alert">
-                {{ t(`poster.picture.${pictureError}`) }}
+              <p v-if="pictureErrors.background" class="preview-error" role="alert">
+                {{ t(`poster.picture.${pictureErrors.background}`) }}
               </p>
               <p v-else class="field__hint">{{ t("poster.pictureHint") }}</p>
               <PosterRange
@@ -388,6 +349,32 @@ const download = async () => {
                 :range="POSTER_RANGES.pictureOpacity"
               />
             </div>
+          </div>
+        </PosterSection>
+
+        <PosterSection ref="elementsSection" :title="t('poster.elements')">
+          <PosterElements :work="work" />
+        </PosterSection>
+
+        <PosterSection :title="t('poster.watermark')">
+          <PosterCheck v-model="look.watermark.on" :label="t('poster.watermarkOn')" />
+          <div v-if="look.watermark.on" class="stack mt-2">
+            <label class="field">
+              <span class="field__label">{{ t("poster.watermarkText") }}</span>
+              <input v-model="look.watermark.text" type="text" class="field__input" />
+            </label>
+            <PosterColor v-model="look.watermark.color" :label="t('poster.color')" />
+            <PosterRange
+              v-model="look.watermark.opacity"
+              :label="t('poster.watermarkOpacity')"
+              :range="POSTER_RANGES.watermarkOpacity"
+            />
+            <PosterRange
+              v-model="look.watermark.size"
+              :label="t('poster.textSize')"
+              :range="POSTER_RANGES.watermark"
+              unit="px"
+            />
           </div>
         </PosterSection>
 
@@ -496,24 +483,38 @@ const download = async () => {
         </p>
 
         <div ref="frame" class="preview-frame">
-          <div class="preview-box" :style="scaledBox">
-            <div class="preview-scale" :style="{ transform: `scale(${scale})` }">
-              <ClientOnly>
-                <PosterCanvas
-                  ref="poster"
-                  :items="items"
-                  :title="fields.title"
-                  :subtitle="fields.subtitle"
-                  :footer="fields.footer"
-                  :credit="fields.credit"
-                  :width="size.width"
-                  :height="size.height"
-                  :look="look"
-                  :picture="pictureUrl"
-                  @image-error="onImageError"
-                />
-              </ClientOnly>
+          <div class="preview-box" :style="scaledBox" @click="onPreviewClick">
+            <div class="preview-clip">
+              <div class="preview-scale" :style="{ transform: `scale(${scale})` }">
+                <ClientOnly>
+                  <PosterCanvas
+                    ref="poster"
+                    :items="items"
+                    :title="fields.title"
+                    :subtitle="fields.subtitle"
+                    :footer="fields.footer"
+                    :credit="fields.credit"
+                    :width="size.width"
+                    :height="size.height"
+                    :look="look"
+                    :picture="backgroundUrl"
+                    :elements="elements"
+                    :picture-urls="pictureUrls"
+                    @image-error="onImageError"
+                    @measure="boxes = $event"
+                  />
+                </ClientOnly>
+              </div>
             </div>
+            <PosterElementLayer
+              v-model:selected="selected"
+              :elements="elements"
+              :boxes="boxes"
+              :size="size"
+              :scale="scale"
+              @change="changeElement"
+              @remove="removeElement"
+            />
           </div>
         </div>
       </div>
@@ -521,9 +522,56 @@ const download = async () => {
   </div>
 </template>
 
+<style lang="postcss">
+/* Shared with the control components inside the builder. */
+.builder .field {
+  @apply mb-4 flex flex-col gap-1.5 last:mb-0;
+}
+.builder .field__label {
+  @apply text-[14px] font-medium text-muted dark:text-night-muted;
+}
+.builder .field__input {
+  @apply min-h-[44px] w-full rounded-xl border border-sky bg-field px-3 text-[16px] text-navy outline-none transition focus:border-royal focus:bg-white dark:border-midnight-line dark:bg-midnight dark:text-night-text dark:focus:border-periwinkle;
+}
+.builder .field__input--area {
+  @apply resize-y py-2.5 leading-snug;
+}
+.builder .field__hint {
+  @apply text-[13px] text-muted dark:text-night-muted;
+}
+
+.builder .text-btn {
+  @apply min-h-[36px] rounded-full px-3 text-[14px] text-royal transition hover:bg-mist dark:text-night-price dark:hover:bg-midnight;
+}
+
+.builder .icon-btn {
+  @apply flex h-9 w-9 items-center justify-center rounded-full text-navy transition hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent dark:text-night-text dark:hover:bg-midnight-surface;
+}
+.builder .icon-btn--remove {
+  @apply text-muted hover:text-alizarin-crimson-700 dark:text-night-muted;
+}
+
+.builder .btn {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+}
+.builder .btn--gold {
+  @apply mt-1 bg-gold text-navy hover:bg-gold-light;
+}
+.builder .btn--line {
+  @apply border border-gold-line text-navy hover:bg-mist dark:border-midnight-line dark:text-night-text dark:hover:bg-midnight;
+}
+.builder .btn--navy {
+  @apply bg-navy text-gold-light hover:bg-royal dark:bg-gold dark:text-navy dark:hover:bg-gold-light;
+}
+
+.builder .preview-error {
+  @apply rounded-xl bg-alizarin-crimson-50 px-3 py-2 text-[14px] text-alizarin-crimson-800 dark:bg-alizarin-crimson-950 dark:text-alizarin-crimson-200;
+}
+</style>
+
 <style lang="postcss" scoped>
 .builder {
-  @apply mx-auto max-w-[1280px] px-4 pb-16 pt-6 lg:px-8 lg:pt-10;
+  @apply mx-auto max-w-[1280px] overflow-x-clip px-4 pb-16 pt-6 lg:px-8 lg:pt-10;
 }
 .builder__head {
   @apply mb-6 flex flex-wrap items-baseline justify-between gap-3;
@@ -561,22 +609,6 @@ const download = async () => {
   }
 }
 
-.field {
-  @apply mb-4 flex flex-col gap-1.5 last:mb-0;
-}
-.field__label {
-  @apply text-[14px] font-medium text-muted dark:text-night-muted;
-}
-.field__input {
-  @apply min-h-[44px] w-full rounded-xl border border-sky bg-field px-3 text-[16px] text-navy outline-none transition focus:border-royal focus:bg-white dark:border-midnight-line dark:bg-midnight dark:text-night-text dark:focus:border-periwinkle;
-}
-.field__input--area {
-  @apply resize-y py-2.5 leading-snug;
-}
-.field__hint {
-  @apply text-[13px] text-muted dark:text-night-muted;
-}
-
 .text-item {
   @apply mb-6 flex flex-col gap-2 last:mb-0;
 }
@@ -585,10 +617,6 @@ const download = async () => {
 }
 .stack {
   @apply flex flex-col gap-5;
-}
-
-.text-btn {
-  @apply min-h-[36px] rounded-full px-3 text-[14px] text-royal transition hover:bg-mist dark:text-night-price dark:hover:bg-midnight;
 }
 
 .list {
@@ -621,13 +649,6 @@ const download = async () => {
 .row__actions {
   @apply flex flex-none flex-col items-center;
 }
-.icon-btn {
-  @apply flex h-9 w-9 items-center justify-center rounded-full text-navy transition hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent dark:text-night-text dark:hover:bg-midnight-surface;
-}
-.icon-btn--remove {
-  @apply text-muted hover:text-alizarin-crimson-700 dark:text-night-muted;
-}
-
 .empty {
   @apply flex flex-col items-start gap-2 rounded-2xl bg-field p-4 dark:bg-midnight;
 }
@@ -638,34 +659,21 @@ const download = async () => {
   @apply text-[14px] text-muted dark:text-night-muted;
 }
 
-.btn {
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
-}
-.btn--gold {
-  @apply mt-1 bg-gold text-navy hover:bg-gold-light;
-}
-.btn--line {
-  @apply border border-gold-line text-navy hover:bg-mist dark:border-midnight-line dark:text-night-text dark:hover:bg-midnight;
-}
-.btn--navy {
-  @apply bg-navy text-gold-light hover:bg-royal dark:bg-gold dark:text-navy dark:hover:bg-gold-light;
-}
-
 .preview-bar {
   @apply flex flex-wrap items-center justify-between gap-3;
 }
 .preview-bar__meta {
   @apply text-[14px] tabular-nums text-muted dark:text-night-muted max-lg:w-full;
 }
-.preview-error {
-  @apply rounded-xl bg-alizarin-crimson-50 px-3 py-2 text-[14px] text-alizarin-crimson-800 dark:bg-alizarin-crimson-950 dark:text-alizarin-crimson-200;
-}
-
 .preview-frame {
   @apply flex w-full justify-center;
 }
+/* The handle of an element at the edge reaches past the poster. */
 .preview-box {
-  @apply relative overflow-hidden rounded-md shadow-[0_18px_50px_rgba(46,36,40,0.18)] ring-1 ring-gold-line dark:ring-midnight-line;
+  @apply relative rounded-md shadow-[0_18px_50px_rgba(46,36,40,0.18)] ring-1 ring-gold-line dark:ring-midnight-line;
+}
+.preview-clip {
+  @apply absolute inset-0 overflow-hidden rounded-md;
 }
 .preview-scale {
   @apply absolute left-0 top-0;
