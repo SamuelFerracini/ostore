@@ -6,6 +6,7 @@ definePageMeta({ middleware: "admin" });
 const { t } = useLocale();
 const { isAdmin } = useAdmin();
 const { items, remove, move, setLabel, clear } = usePosterSelection();
+const { confirm } = useConfirm();
 
 useHead({
   title: () => t("poster.pageTitle"),
@@ -17,60 +18,127 @@ watch(isAdmin, (on) => {
   if (!on) navigateTo("/");
 });
 
-const SIZES = {
-  feed: { width: 1080, height: 1350 },
-  story: { width: 1080, height: 1920 },
-};
+// Texts, size and look, remembered between visits.
+const fields = reactive({ ...DEFAULT_POSTER_FIELDS });
+const look = reactive(defaultPosterStyle());
+const settingsLoaded = ref(false);
+const saveFailed = ref(false);
 
-// Text fields, remembered between visits.
-const FIELDS_KEY = "ostore_poster_fields";
-const DEFAULT_FIELDS = {
-  title: "Pandora พรีออเดอร์",
-  subtitle: "ของแท้จากออสเตรเลีย ราคารวมกล่องและถุงแล้ว",
-  footer: "สนใจทักแชทเพจได้เลย",
-  credit: "ดูเพิ่มเติมที่ FB: Nonlapan Saisuwan",
-  size: "feed",
+const readSaved = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {
+    return null; // storage blocked
+  }
 };
-const fields = reactive({ ...DEFAULT_FIELDS });
-const fieldsLoaded = ref(false);
+const save = (key, value) => {
+  if (!settingsLoaded.value) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    saveFailed.value = false;
+  } catch (e) {
+    saveFailed.value = true; // storage blocked or full
+  }
+};
 
 onMounted(() => {
-  try {
-    const saved = JSON.parse(localStorage.getItem(FIELDS_KEY) || "null");
-    if (saved && typeof saved === "object") {
-      for (const key of Object.keys(DEFAULT_FIELDS)) {
-        if (typeof saved[key] === "string") fields[key] = saved[key];
-      }
-    }
-  } catch (e) {
-    // ignore bad or blocked storage
-  }
-  if (!SIZES[fields.size]) fields.size = "feed";
-  fieldsLoaded.value = true;
+  Object.assign(fields, readPosterFields(readSaved(POSTER_FIELDS_KEY)));
+  Object.assign(look, readPosterStyle(readSaved(POSTER_STYLE_KEY)));
+  settingsLoaded.value = true;
 });
 
-watch(
-  fields,
-  () => {
-    if (!fieldsLoaded.value) return;
-    try {
-      localStorage.setItem(FIELDS_KEY, JSON.stringify({ ...fields }));
-    } catch (e) {
-      // storage blocked or full
-    }
-  },
-  { deep: true },
-);
+watch(fields, () => save(POSTER_FIELDS_KEY, fields));
+watch(look, () => save(POSTER_STYLE_KEY, look));
 
-const size = computed(() => SIZES[fields.size] || SIZES.feed);
+// Background picture: the look keeps its id, the browser database the file.
+const { savePicture, loadPicture, removePicture } = usePosterPictures();
+const pictureUrl = ref("");
+const pictureError = ref("");
+const pictureSaving = ref(false);
+const pictureInput = ref(null);
+
+const showPicture = (blob) => {
+  if (pictureUrl.value) URL.revokeObjectURL(pictureUrl.value);
+  pictureUrl.value = blob ? URL.createObjectURL(blob) : "";
+};
+
+watch(
+  () => look.background.picture,
+  async (id) => {
+    let blob = null;
+    let gone = false;
+    try {
+      if (id) blob = await loadPicture(id);
+      gone = !!id && !blob;
+    } catch (e) {
+      pictureError.value = "failed";
+    }
+    // The choice can change while the picture loads.
+    if (id !== look.background.picture) return;
+    showPicture(blob);
+    if (gone) look.background.picture = null; // the browser cleared it
+  },
+);
+onBeforeUnmount(() => showPicture(null));
+
+const dropPicture = () => {
+  const id = look.background.picture;
+  look.background.picture = null;
+  pictureError.value = "";
+  // Nothing points at the file any more, so a failed delete is harmless.
+  if (id) removePicture(id).catch(() => {});
+};
+
+const onPicturePicked = async (event) => {
+  const file = event.target.files?.[0];
+  event.target.value = ""; // let the same file be picked again
+  if (!file) return;
+  pictureSaving.value = true;
+  pictureError.value = "";
+  try {
+    const id = await savePicture(file);
+    dropPicture();
+    look.background.picture = id;
+  } catch (e) {
+    pictureError.value = e.code || "failed";
+  } finally {
+    pictureSaving.value = false;
+  }
+};
+
+const resetStyle = async () => {
+  const ok = await confirm({
+    title: t("poster.resetTitle"),
+    message: t("poster.resetMessage"),
+    confirmLabel: t("poster.reset"),
+  });
+  if (!ok) return;
+  dropPicture();
+  Object.assign(look, defaultPosterStyle());
+};
+
+const choices = (values, key) => values.map((value) => ({ value, label: t(`${key}.${value}`) }));
+const sizeOptions = computed(() =>
+  Object.keys(POSTER_SIZES).map((value) => ({ value, label: t(`poster.${value}`) })),
+);
+const columnOptions = POSTER_COLUMNS.map((value) => ({ value, label: String(value) }));
+const pricePositions = computed(() => choices(POSTER_PRICE_POSITIONS, "poster.pricePosition"));
+
+const size = computed(() => POSTER_SIZES[fields.size]);
 
 // Preview: scale the full-size poster down to fit the column and the screen.
+// On a phone it stays in view above the controls, small enough to leave room.
 const frame = ref(null);
 const { width: frameWidth } = useElementSize(frame);
-const { height: windowHeight } = useWindowSize();
+const { width: windowWidth, height: windowHeight } = useWindowSize();
+const isWide = useMediaQuery("(min-width: 1024px)");
+const largePreview = ref(false);
+const compact = computed(() => !isWide.value && !largePreview.value);
 const scale = computed(() => {
-  const w = frameWidth.value || 360;
-  const h = Math.max(320, windowHeight.value - 200);
+  const w = compact.value ? windowWidth.value * 0.42 : frameWidth.value || 360;
+  const h = compact.value
+    ? Math.max(170, windowHeight.value * 0.28)
+    : Math.max(320, windowHeight.value - 200);
   return Math.min(1, w / size.value.width, h / size.value.height);
 });
 const scaledBox = computed(() => ({
@@ -100,10 +168,13 @@ const exportError = ref("");
 
 const waitForAssets = async (root) => {
   await document.fonts.ready;
-  const sample = "ก฿ 0123 Aa";
-  await Promise.all(
-    [400, 600, 800].map((w) => document.fonts.load(`${w} 40px Kanit`, sample)),
+  // Thai, Latin, digits and the baht sign, plus every letter on this poster.
+  const sample = `ก฿ 0123 Aa ${root.textContent}`;
+  const inUse = ["title", "subtitle", "price", "footer", "credit"].map(
+    (name) =>
+      `${posterFontWeight(look[name].font, look[name].weight)} 40px "${POSTER_FONTS[look[name].font].name}"`,
   );
+  await Promise.all([...new Set(inUse)].map((font) => document.fonts.load(font, sample)));
   const imgs = [...root.querySelectorAll("img")];
   await Promise.all(
     imgs.map((img) =>
@@ -116,6 +187,8 @@ const waitForAssets = async (root) => {
     ),
   );
   await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+  // A font that just loaded changes the label sizes: let the grid settle.
+  await new Promise((resolve) => setTimeout(resolve, 100));
   return imgs.filter((img) => !img.naturalWidth).length;
 };
 
@@ -135,7 +208,12 @@ const download = async () => {
       height: size.value.height,
       scale: 1,
       type: "image/png",
-      backgroundColor: "#ffffff",
+      backgroundColor: look.background.color,
+      // The copy gets each computed width cut to two decimals, which can push
+      // the last word of a price onto a second line. Let labels size themselves.
+      onCloneEachNode: (el) => {
+        if (el.classList?.contains("poster__label")) el.style.width = "max-content";
+      },
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -164,56 +242,160 @@ const download = async () => {
     <div class="builder__layout">
       <!-- Controls -->
       <div class="builder__controls">
-        <section class="panel" aria-labelledby="poster-text">
-          <h2 id="poster-text" class="panel__title">{{ t("poster.text") }}</h2>
-          <label class="field">
-            <span class="field__label">{{ t("poster.title") }}</span>
-            <input v-model="fields.title" type="text" class="field__input" />
-          </label>
-          <label class="field">
-            <span class="field__label">{{ t("poster.subtitle") }}</span>
-            <input v-model="fields.subtitle" type="text" class="field__input" />
-          </label>
-          <label class="field">
-            <span class="field__label">{{ t("poster.footer") }}</span>
-            <textarea v-model="fields.footer" rows="3" class="field__input field__input--area" />
-            <span class="field__hint">{{ t("poster.footerHint") }}</span>
-          </label>
-          <label class="field">
-            <span class="field__label">{{ t("poster.credit") }}</span>
-            <input v-model="fields.credit" type="text" class="field__input" />
-          </label>
-        </section>
+        <p v-if="saveFailed" class="preview-error" role="alert">{{ t("poster.saveFailed") }}</p>
 
-        <section class="panel" aria-labelledby="poster-size">
-          <h2 id="poster-size" class="panel__title">{{ t("poster.size") }}</h2>
-          <div class="segmented" role="radiogroup" :aria-labelledby="'poster-size'">
-            <button
-              v-for="key in ['feed', 'story']"
-              :key="key"
-              type="button"
-              role="radio"
-              :aria-checked="fields.size === key"
-              class="segmented__option"
-              :class="{ 'segmented__option--on': fields.size === key }"
-              @click="fields.size = key"
-            >
-              <span class="font-semibold">{{ t(`poster.${key}`) }}</span>
-              <span class="segmented__dim">{{ SIZES[key].width }}×{{ SIZES[key].height }}</span>
-            </button>
+        <PosterSection :title="t('poster.text')" open>
+          <div class="text-item">
+            <label class="field">
+              <span class="field__label">{{ t("poster.title") }}</span>
+              <input v-model="fields.title" type="text" class="field__input" />
+            </label>
+            <PosterTextStyle v-model="look.title" name="title" :label="t('poster.title')" />
           </div>
-        </section>
-
-        <section class="panel" aria-labelledby="poster-products">
-          <div class="panel__row">
-            <h2 id="poster-products" class="panel__title">
-              {{ t("poster.products", { n: items.length }) }}
-            </h2>
-            <button v-if="items.length" type="button" class="text-btn" @click="clear">
-              {{ t("poster.clear") }}
-            </button>
+          <div class="text-item">
+            <label class="field">
+              <span class="field__label">{{ t("poster.subtitle") }}</span>
+              <input v-model="fields.subtitle" type="text" class="field__input" />
+            </label>
+            <PosterTextStyle v-model="look.subtitle" name="subtitle" :label="t('poster.subtitle')" />
           </div>
+          <div class="text-item">
+            <span class="field__label">{{ t("poster.prices") }}</span>
+            <PosterTextStyle v-model="look.price" name="price" :label="t('poster.prices')" />
+            <span class="field__hint">{{ t("poster.pricesHint") }}</span>
+          </div>
+          <div class="text-item">
+            <label class="field">
+              <span class="field__label">{{ t("poster.footer") }}</span>
+              <textarea v-model="fields.footer" rows="3" class="field__input field__input--area" />
+              <span class="field__hint">{{ t("poster.footerHint") }}</span>
+            </label>
+            <PosterTextStyle v-model="look.footer" name="footer" :label="t('poster.footer')">
+              <div>
+                <PosterCheck v-model="look.footer.outline" :label="t('poster.outline')" />
+                <PosterColor
+                  v-if="look.footer.outline"
+                  v-model="look.footer.outlineColor"
+                  :label="t('poster.outlineColor')"
+                />
+                <p v-else class="field__hint">{{ t("poster.outlineOff") }}</p>
+              </div>
+            </PosterTextStyle>
+          </div>
+          <div class="text-item">
+            <label class="field">
+              <span class="field__label">{{ t("poster.credit") }}</span>
+              <input v-model="fields.credit" type="text" class="field__input" />
+            </label>
+            <PosterTextStyle v-model="look.credit" name="credit" :label="t('poster.credit')" />
+          </div>
+        </PosterSection>
 
+        <PosterSection :title="t('poster.layout')">
+          <div class="stack">
+            <PosterChoice v-model="fields.size" :legend="t('poster.size')" :options="sizeOptions">
+              <template #default="{ option }">
+                <span class="font-semibold">{{ option.label }}</span>
+                <span class="mt-1 text-[13px] tabular-nums text-muted dark:text-night-muted">
+                  {{ POSTER_SIZES[option.value].width }}×{{ POSTER_SIZES[option.value].height }}
+                </span>
+              </template>
+            </PosterChoice>
+            <PosterChoice
+              v-model="look.layout.columns"
+              :legend="t('poster.columns')"
+              :options="columnOptions"
+            />
+            <PosterChoice
+              v-model="look.layout.pricePosition"
+              :legend="t('poster.pricePosition')"
+              :options="pricePositions"
+              :columns="2"
+            />
+            <PosterRange
+              v-model="look.layout.gap"
+              :label="t('poster.gap')"
+              :range="POSTER_RANGES.gap"
+            />
+            <PosterRange
+              v-model="look.layout.radius"
+              :label="t('poster.radius')"
+              :range="POSTER_RANGES.radius"
+              unit="px"
+            />
+            <PosterColor v-model="look.layout.tileColor" :label="t('poster.tileColor')" />
+          </div>
+        </PosterSection>
+
+        <PosterSection :title="t('poster.background')">
+          <div class="stack">
+            <PosterColor v-model="look.background.color" :label="t('poster.backgroundColor')" />
+            <div>
+              <PosterCheck v-model="look.background.circle" :label="t('poster.circle')" />
+              <template v-if="look.background.circle">
+                <PosterColor v-model="look.background.circleColor" :label="t('poster.circleColor')" />
+                <PosterRange
+                  v-model="look.background.circleSize"
+                  :label="t('poster.circleSize')"
+                  :range="POSTER_RANGES.circleSize"
+                  class="mt-2"
+                />
+              </template>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="field__label">{{ t("poster.picture") }}</span>
+              <div class="flex items-center gap-3">
+                <img v-if="pictureUrl" :src="pictureUrl" alt="" class="h-14 w-14 flex-none rounded-xl object-cover" />
+                <button
+                  type="button"
+                  class="btn btn--line flex-1"
+                  :disabled="pictureSaving"
+                  @click="pictureInput.click()"
+                >
+                  {{
+                    pictureSaving
+                      ? t("poster.pictureSaving")
+                      : look.background.picture
+                        ? t("poster.pictureReplace")
+                        : t("poster.pictureAdd")
+                  }}
+                </button>
+                <button
+                  v-if="look.background.picture"
+                  type="button"
+                  class="icon-btn icon-btn--remove h-11 w-11"
+                  :aria-label="t('poster.pictureRemove')"
+                  @click="dropPicture"
+                >
+                  <UIcon name="i-heroicons-x-mark-20-solid" size="20" />
+                </button>
+              </div>
+              <input
+                ref="pictureInput"
+                type="file"
+                class="hidden"
+                :accept="PICTURE_TYPES.join(',')"
+                @change="onPicturePicked"
+              />
+              <p v-if="pictureError" class="preview-error" role="alert">
+                {{ t(`poster.picture.${pictureError}`) }}
+              </p>
+              <p v-else class="field__hint">{{ t("poster.pictureHint") }}</p>
+              <PosterRange
+                v-if="look.background.picture"
+                v-model="look.background.pictureOpacity"
+                :label="t('poster.pictureOpacity')"
+                :range="POSTER_RANGES.pictureOpacity"
+              />
+            </div>
+          </div>
+        </PosterSection>
+
+        <button type="button" class="text-btn self-end" @click="resetStyle">
+          {{ t("poster.reset") }}
+        </button>
+
+        <PosterSection :title="t('poster.products', { n: items.length })" open>
           <div v-if="!items.length" class="empty">
             <p class="empty__title">{{ t("poster.empty") }}</p>
             <p class="empty__hint">{{ t("poster.emptyHint") }}</p>
@@ -271,12 +453,17 @@ const download = async () => {
               </div>
             </li>
           </ol>
-          <p v-if="items.length" class="field__hint">{{ t("poster.labelHint") }}</p>
-        </section>
+          <div v-if="items.length" class="mt-3 flex items-start justify-between gap-3">
+            <p class="field__hint">{{ t("poster.labelHint") }}</p>
+            <button type="button" class="text-btn flex-none" @click="clear">
+              {{ t("poster.clear") }}
+            </button>
+          </div>
+        </PosterSection>
       </div>
 
       <!-- Preview + export -->
-      <div class="builder__preview">
+      <div class="builder__preview" :class="{ 'builder__preview--compact': !largePreview }">
         <div class="preview-bar">
           <p class="preview-bar__meta">
             {{
@@ -299,6 +486,9 @@ const download = async () => {
             />
             {{ exporting ? t("poster.exporting") : t("poster.download") }}
           </button>
+          <button type="button" class="text-btn lg:hidden" @click="largePreview = !largePreview">
+            {{ largePreview ? t("poster.previewSmaller") : t("poster.previewLarger") }}
+          </button>
         </div>
         <p v-if="exportError" class="preview-error" role="alert">{{ exportError }}</p>
         <p v-else-if="failedCount" class="preview-error" role="status">
@@ -318,6 +508,8 @@ const download = async () => {
                   :credit="fields.credit"
                   :width="size.width"
                   :height="size.height"
+                  :look="look"
+                  :picture="pictureUrl"
                   @image-error="onImageError"
                 />
               </ClientOnly>
@@ -344,26 +536,29 @@ const download = async () => {
 }
 
 .builder__layout {
-  @apply grid gap-8 lg:grid-cols-[minmax(340px,420px)_1fr] lg:items-start;
+  @apply flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(340px,420px)_1fr] lg:items-start lg:gap-8;
 }
 .builder__controls {
   @apply order-2 flex flex-col gap-5 lg:order-1;
 }
 .builder__preview {
-  @apply order-1 flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:order-2;
+  @apply order-1 flex min-w-0 flex-col gap-3 lg:sticky lg:top-[calc(var(--admin-bar-h,0px)+5.5rem)] lg:order-2;
 }
 
-.panel {
-  @apply rounded-[20px] border border-gold-line bg-white p-5 dark:border-midnight-line dark:bg-midnight-surface;
-}
-.panel__row {
-  @apply flex items-center justify-between gap-3;
-}
-.panel__title {
-  @apply mb-3 text-[17px] font-semibold text-navy dark:text-night-text;
-}
-.panel__row .panel__title {
-  @apply mb-0;
+/* Phone: a slim bar that stays under the site header, poster beside buttons. */
+@media (max-width: 1023px) {
+  .builder__preview--compact {
+    @apply sticky top-[calc(var(--admin-bar-h,0px)+4.1rem)] z-30 -mx-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 border-b border-gold-line bg-ivory px-4 py-3 dark:border-midnight-line dark:bg-midnight;
+  }
+  .builder__preview--compact .preview-bar {
+    @apply order-2 flex-col flex-nowrap items-stretch gap-1.5;
+  }
+  .builder__preview--compact .preview-bar .btn {
+    @apply px-3 text-[14px];
+  }
+  .builder__preview--compact .preview-error {
+    @apply order-3 col-span-2;
+  }
 }
 
 .field {
@@ -382,17 +577,14 @@ const download = async () => {
   @apply text-[13px] text-muted dark:text-night-muted;
 }
 
-.segmented {
-  @apply grid grid-cols-2 gap-2;
+.text-item {
+  @apply mb-6 flex flex-col gap-2 last:mb-0;
 }
-.segmented__option {
-  @apply flex min-h-[56px] flex-col items-center justify-center rounded-xl border border-sky bg-white text-[15px] text-navy transition hover:border-periwinkle dark:border-midnight-line dark:bg-midnight dark:text-night-text;
+.text-item .field {
+  @apply mb-0;
 }
-.segmented__option--on {
-  @apply border-royal bg-mist text-royal ring-1 ring-royal dark:border-periwinkle dark:bg-midnight dark:text-night-price dark:ring-periwinkle;
-}
-.segmented__dim {
-  @apply text-[13px] tabular-nums text-muted dark:text-night-muted;
+.stack {
+  @apply flex flex-col gap-5;
 }
 
 .text-btn {
@@ -400,7 +592,7 @@ const download = async () => {
 }
 
 .list {
-  @apply mt-3 flex flex-col gap-2;
+  @apply flex flex-col gap-2;
 }
 .row {
   @apply flex items-start gap-3 rounded-2xl border border-transparent bg-field p-2.5 dark:bg-midnight;
@@ -437,7 +629,7 @@ const download = async () => {
 }
 
 .empty {
-  @apply mt-3 flex flex-col items-start gap-2 rounded-2xl bg-field p-4 dark:bg-midnight;
+  @apply flex flex-col items-start gap-2 rounded-2xl bg-field p-4 dark:bg-midnight;
 }
 .empty__title {
   @apply text-[15px] font-semibold text-navy dark:text-night-text;
@@ -452,15 +644,18 @@ const download = async () => {
 .btn--gold {
   @apply mt-1 bg-gold text-navy hover:bg-gold-light;
 }
+.btn--line {
+  @apply border border-gold-line text-navy hover:bg-mist dark:border-midnight-line dark:text-night-text dark:hover:bg-midnight;
+}
 .btn--navy {
   @apply bg-navy text-gold-light hover:bg-royal dark:bg-gold dark:text-navy dark:hover:bg-gold-light;
 }
 
 .preview-bar {
-  @apply flex items-center justify-between gap-3;
+  @apply flex flex-wrap items-center justify-between gap-3;
 }
 .preview-bar__meta {
-  @apply text-[14px] tabular-nums text-muted dark:text-night-muted;
+  @apply text-[14px] tabular-nums text-muted dark:text-night-muted max-lg:w-full;
 }
 .preview-error {
   @apply rounded-xl bg-alizarin-crimson-50 px-3 py-2 text-[14px] text-alizarin-crimson-800 dark:bg-alizarin-crimson-950 dark:text-alizarin-crimson-200;

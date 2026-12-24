@@ -94,16 +94,16 @@ Start the app with `npm run dev` in this worktree. Use Claude in Chrome to check
 
 ## Done when
 
-- [ ] Each text has its own font, weight, size, colour and alignment, and the PNG matches the preview.
+- [x] Each text has its own font, weight, size, colour and alignment, and the PNG matches the preview.
 
-- [ ] 2, 3 and 4 columns work in feed, square and story with 1, 5 and 12 products, with nothing cut off or overlapping by mistake.
+- [x] 2, 3 and 4 columns work in feed, square and story with 1, 5 and 12 products, with nothing cut off or overlapping by mistake.
 
-- [ ] Background colour, circle and background picture work and appear in the PNG.
+- [x] Background colour, circle and background picture work and appear in the PNG.
 
-- [ ] After a page reload, every setting and the background picture are still there. Texts saved before this change are kept.
+- [x] After a page reload, every setting and the background picture are still there. Texts saved before this change are kept.
 
-- [ ] With default settings, the poster looks the same as before.
+- [x] With default settings, the poster looks the same as before.
 
-- [ ] Customers see no change and download no poster fonts.
+- [x] Customers see no change and download no poster fonts.
 
-- [ ] `npm test` and `npm run build` pass. Reading saved settings (defaults, old data, invalid data) has tests.
+- [x] `npm test` and `npm run build` pass. Reading saved settings (defaults, old data, invalid data) has tests.
