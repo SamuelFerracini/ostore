@@ -33,6 +33,7 @@ const {
   selected,
   removeElement,
   resetLook,
+  styles,
 } = work;
 
 const backgroundUrl = computed(() => pictureUrls.value[look.background.picture] || "");
@@ -204,6 +205,10 @@ const download = async () => {
       <!-- Controls -->
       <div class="builder__controls">
         <p v-if="saveFailed" class="preview-error" role="alert">{{ t("poster.saveFailed") }}</p>
+
+        <PosterSection :title="t('poster.styles', { n: styles.list.length })">
+          <PosterStyles :work="work" />
+        </PosterSection>
 
         <PosterSection :title="t('poster.text')" open>
           <div class="text-item">

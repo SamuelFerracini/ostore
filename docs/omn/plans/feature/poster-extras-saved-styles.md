@@ -80,20 +80,20 @@ Start the app with `npm run dev` in this worktree. Use Claude in Chrome to rebui
 
 ## Done when
 
-- [ ] The poster described in Problem can be built in the builder, and the PNG matches the preview.
+- [x] The poster described in Problem can be built in the builder, and the PNG matches the preview.
 
-- [ ] Pictures and badges can be moved, resized, layered, duplicated and deleted, with mouse and touch.
+- [x] Pictures and badges can be moved, resized, layered, duplicated and deleted, with mouse and touch.
 
-- [ ] No handles or outlines appear in the PNG.
+- [x] No handles or outlines appear in the PNG.
 
-- [ ] Switching between feed, square and story keeps every element inside the poster.
+- [x] Switching between feed, square and story keeps every element inside the poster.
 
-- [ ] After a reload, the pictures, badges, watermark and saved styles are still there.
+- [x] After a reload, the pictures, badges, watermark and saved styles are still there.
 
-- [ ] Applying a saved style restores the full look and leaves the picked products alone.
+- [x] Applying a saved style restores the full look and leaves the picked products alone.
 
-- [ ] Deleting a style does not break pictures used elsewhere.
+- [x] Deleting a style does not break pictures used elsewhere.
 
-- [ ] Settings saved by the previous unit still load, and customers see no change.
+- [x] Settings saved by the previous unit still load, and customers see no change.
 
-- [ ] `npm test` and `npm run build` pass. Saved styles and picture clean-up have tests.
+- [x] `npm test` and `npm run build` pass. Saved styles and picture clean-up have tests.

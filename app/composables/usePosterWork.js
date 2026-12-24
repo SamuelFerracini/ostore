@@ -1,6 +1,6 @@
-// The poster being made (texts, size, look, pictures and badges) and the stored
-// pictures it uses. All of it is kept in this browser and saved on every
-// change. Use it once, on the poster page.
+// The poster being made (texts, size, look, pictures and badges), the named
+// styles, and the stored pictures both use. All of it is kept in this browser
+// and saved on every change. Use it once, on the poster page.
 export const usePosterWork = () => {
   const { savePicture, loadPicture, removePicture } = usePosterPictures();
 
@@ -8,6 +8,7 @@ export const usePosterWork = () => {
   const look = reactive(defaultPosterStyle());
   // Bottom layer first.
   const elements = ref([]);
+  const styles = ref({ active: null, list: [] });
 
   const current = () => ({ fields, look, elements: elements.value });
 
@@ -38,8 +39,9 @@ export const usePosterWork = () => {
     look: readPosterStyle(readSaved(POSTER_STYLE_KEY)),
     elements: readPosterElements(readSaved(POSTER_ELEMENTS_KEY)),
   });
+  const readStyles = () => readPosterStyles(readSaved(POSTER_STYLES_KEY));
 
-  // Shows a copy, so later changes never reach the source.
+  // Shows a copy, so later changes never reach the style it came from.
   const show = (work) => {
     const copy = checkPosterWork(work);
     Object.assign(fields, copy.fields);
@@ -49,6 +51,7 @@ export const usePosterWork = () => {
 
   onMounted(() => {
     show(readWork());
+    styles.value = readStyles();
     loaded.value = true;
   });
 
@@ -124,11 +127,11 @@ export const usePosterWork = () => {
   };
 
   // Deletes the files that nothing uses any more. Call it after the change that
-  // dropped them. What is saved counts too: when a save failed, the next visit
-  // still needs those files.
+  // dropped them. What is saved counts too: when a save failed, or another tab
+  // saved a style, the next visit still needs those files.
   const cleanUp = async (ids) => {
     await nextTick(); // the change is saved first
-    const works = [current(), readWork()];
+    const works = [current(), readWork(), ...styles.value.list, ...readStyles().list];
     // A failed delete only leaves an unused file behind.
     unusedPictures(ids, works).forEach((id) => removePicture(id).catch(() => {}));
   };
@@ -205,6 +208,49 @@ export const usePosterWork = () => {
     return cleanUp([old]);
   };
 
+  // --- Named styles ---
+  const activeStyle = computed(() =>
+    styles.value.list.find((s) => s.id === styles.value.active),
+  );
+  const activeChanged = computed(
+    () => !!activeStyle.value && !samePosterWork(current(), activeStyle.value),
+  );
+  const isUnsaved = () => isPosterWorkUnsaved(current(), styles.value);
+
+  // Starts from what is saved now, so a style saved in another tab is kept.
+  // Returns whether it was saved. When it was not, nothing changes.
+  const changeStyles = (change) => {
+    const next = change(readStyles());
+    if (!save(POSTER_STYLES_KEY, next)) return false;
+    styles.value = next;
+    return true;
+  };
+
+  const saveStyle = (name) =>
+    changeStyles((s) => addPosterStyle(s, newPosterId(), name, current()));
+  const updateStyle = (id) => {
+    const old = styles.value.list.find((s) => s.id === id);
+    const ok = changeStyles((s) => updatePosterStyle(s, id, current()));
+    if (ok) cleanUp(picturesIn(old));
+    return ok;
+  };
+  const renameStyle = (id, name) => changeStyles((s) => renamePosterStyle(s, id, name));
+  const removeStyle = (id) => {
+    const old = styles.value.list.find((s) => s.id === id);
+    const ok = changeStyles((s) => removePosterStyle(s, id));
+    if (ok) cleanUp(picturesIn(old));
+    return ok;
+  };
+  const applyStyle = (id) => {
+    const old = picturesIn(current());
+    selected.value = null;
+    pictureErrors.background = "";
+    pictureErrors.elements = "";
+    show(styles.value.list.find((s) => s.id === id));
+    changeStyles((s) => ({ ...s, active: id }));
+    return cleanUp(old);
+  };
+
   return {
     fields,
     look,
@@ -223,5 +269,14 @@ export const usePosterWork = () => {
     shiftLayer,
     duplicate,
     resetLook,
+    styles,
+    activeStyle,
+    activeChanged,
+    isUnsaved,
+    saveStyle,
+    updateStyle,
+    renameStyle,
+    removeStyle,
+    applyStyle,
   };
 };
