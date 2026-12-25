@@ -2500,12 +2500,13 @@
         "categories": [
           "charms"
         ],
-        "price_normalised": 665,
+        "price_normalised": 850,
         "price_base_thb": 665,
         "price_adjustment_thb": null,
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 1170,
+        "price_source": "override",
         "th_link": null
       },
       {
@@ -94424,12 +94425,13 @@
         "categories": [
           "charms"
         ],
-        "price_normalised": 665,
+        "price_normalised": 850,
         "price_base_thb": 665,
         "price_adjustment_thb": null,
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 1170,
+        "price_source": "override",
         "th_link": null
       },
       {
