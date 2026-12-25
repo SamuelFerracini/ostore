@@ -4773,43 +4773,6 @@
       },
       {
         "shop": "pandora",
-        "id": "764339C01",
-        "name": "Key Mini Dangle Charm",
-        "price": "$48.00",
-        "originalPrice": "$69.00",
-        "salePrice": "$48.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe20ff9be/productimages/main_rect_base/764339C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw41d54da0/productimages/modeldetailshot_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_single_07_1x1_RGB_charm.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/charms/dangle-charms/key-mini-dangle-charm/764339C01.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw41d54da0/productimages/modeldetailshot_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_single_07_1x1_RGB_charm.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw937554bc/productimages/main_rect_center/764339C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7540b35f/productimages/singlepackshot_rect_center/764339C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw880334e8/productimages/styledmodelimage_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_styled_01_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw71193bb9/productimages/singlepackshot_rect_center/764339C01_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/charms/dangle-charms/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/charms/",
-          "https://au.pandora.net/en/charms/category/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 1440,
-        "price_base_thb": 1440,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 2070,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "764522C00",
         "name": "Textured Fish Mini Charm",
         "price": "$48.00",
@@ -11881,41 +11844,6 @@
       },
       {
         "shop": "pandora",
-        "id": "793108C01",
-        "name": "Pandora ME Cupid Mini Dangle Charm",
-        "price": "$32.00",
-        "originalPrice": "$41.00",
-        "salePrice": "$32.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbb0a1604/productimages/main_rect_base/793108C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/promotions/eligible-products/pandora-me-cupid-mini-dangle-charm/793108C01.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw6afc25fe/productimages/main_rect_center/793108C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw2d51aa9a/productimages/singlepackshot_rect_center/793108C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7b03794f/productimages/styledmodelimage_rect/Q125_A_PDP_MODEL_STYLED_20_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1b8cc10d/productimages/singlepackshot_rect_center/793108C01_V3_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw368168ae/productimages/styledmodelimage_rect/SS24_A_PDP_Model_Styled_04_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/promotions/eligible-products/",
-          "https://au.pandora.net/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 960,
-        "price_base_thb": 960,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1230,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "793370C01",
         "name": "Star Mini Dangle Charm",
         "price": "$39.00",
@@ -12341,42 +12269,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 2040,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "787785CZ",
-        "name": "Family Letters Dangle Charm",
-        "price": "$69.00",
-        "originalPrice": null,
-        "salePrice": null,
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw0ab26fb2/productimages/main_rect_base/787785CZ_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/charms/dangle-charms/family-letters-dangle-charm/787785CZ.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw496d5d1c/productimages/main_rect_center/787785CZ_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3f2814a9/productimages/singlepackshot_rect_center/787785CZ_V3_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw334a008b/productimages/singlepackshot_rect_center/787785CZ_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw789fde50/productimages/singlepackshot_rect_center/787785CZ_V5_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/charms/dangle-charms/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/charms/",
-          "https://au.pandora.net/en/charms/category/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 2070,
-        "price_base_thb": 2070,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": null,
         "th_link": null
       },
       {
@@ -13357,38 +13249,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 2490,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "760081C00",
-        "name": "Pandora ME Heart Openable Link",
-        "price": "$40.00",
-        "originalPrice": null,
-        "salePrice": null,
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw154d38de/productimages/main_rect_base/760081C00_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/jewellery/pandora-me-heart-openable-link/760081C00.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwc00b3bb5/productimages/main_rect_center/760081C00_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw07649790/productimages/singlepackshot_rect_center/760081C00_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/jewellery/",
-          "https://au.pandora.net/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 1200,
-        "price_base_thb": 1200,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": null,
         "th_link": null
       },
       {
@@ -14687,43 +14547,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 2490,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "793125C07",
-        "name": "July Crystal Birthstone Eternity Circle Dangle Charm",
-        "price": "$30.00",
-        "originalPrice": "$38.00",
-        "salePrice": "$30.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf5c75bc0/productimages/main_rect_base/793125C07_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1299321a/productimages/modeldetailshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB_charm.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/jewellery/birthstone-jewellery/july-crystal-birthstone-eternity-circle-dangle-charm/793125C07.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1299321a/productimages/modeldetailshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB_charm.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw46cd2112/productimages/main_rect_center/793125C07_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwb22b8570/productimages/modelshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf36801a2/productimages/singlepackshot_rect_center/793125C07_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw25f8ba88/productimages/styledmodelimage_rect/Q124_B_PDP_Model_Styled_08_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf8b6bf1f/productimages/singlepackshot_rect_center/793125C07_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/jewellery/birthstone-jewellery/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/jewellery/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 1050,
-        "price_base_thb": 1050,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1140,
         "th_link": null
       },
       {
@@ -34790,7 +34613,7 @@
           },
           {
             "value": "18",
-            "available": false
+            "available": true
           },
           {
             "value": "20",
@@ -35349,7 +35172,7 @@
           },
           {
             "value": "19",
-            "available": false
+            "available": true
           },
           {
             "value": "20",
@@ -35706,7 +35529,7 @@
           },
           {
             "value": "19",
-            "available": true
+            "available": false
           },
           {
             "value": "20",
@@ -36769,7 +36592,7 @@
           },
           {
             "value": "20",
-            "available": true
+            "available": false
           },
           {
             "value": "21",
@@ -38764,56 +38587,6 @@
       },
       {
         "shop": "pandora",
-        "id": "580719",
-        "name": "Heart & Snake Chain Bracelet",
-        "price": "$51.00",
-        "originalPrice": "$64.00",
-        "salePrice": "$51.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3b531d19/productimages/main_rect_base/580719_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw80d6155c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4_bracelet.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/bracelets/chain-bracelets/heart-snake-chain-bracelet/580719.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "16",
-            "available": false
-          },
-          {
-            "value": "19",
-            "available": true
-          },
-          {
-            "value": "20",
-            "available": false
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw80d6155c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4_bracelet.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe5349846/productimages/main_rect_center/580719_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw42f20927/productimages/modelshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw8a8bc674/productimages/singlepackshot_rect_center/580719_V2_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/bracelets/chain-bracelets/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/bracelets/",
-          "https://au.pandora.net/en/bracelets/category/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1850,
-        "price_base_thb": 1530,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1920,
-        "price_source": "override",
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "590727CZ",
         "name": "Sparkling Heart & Snake Chain Bracelet",
         "price": "$118.00",
@@ -39309,54 +39082,6 @@
         ],
         "price_normalised": 9840,
         "price_base_thb": 9840,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": null,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "564530C07",
-        "name": "Shimmering Red Cord Bracelet",
-        "price": "$99.00",
-        "originalPrice": null,
-        "salePrice": null,
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw603c18cc/productimages/main_rect_base/564530C07_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7ccc69c1/productimages/modeldetailshot_rect/2026Q3_collection_moments_go_con_ic_pdp_TL_model_single_05_1x1_RGB_bracelet.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/bracelets/charm-bracelets/shimmering-red-cord-bracelet/564530C07.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "17.5",
-            "available": true
-          },
-          {
-            "value": "19",
-            "available": false
-          },
-          {
-            "value": "20.5",
-            "available": false
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7ccc69c1/productimages/modeldetailshot_rect/2026Q3_collection_moments_go_con_ic_pdp_TL_model_single_05_1x1_RGB_bracelet.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw5d6940bf/productimages/main_rect_center/564530C07_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwc75dfb8f/productimages/modelshot_rect/2026Q3_collection_moments_go_con_ic_pdp_TL_model_single_05_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/bracelets/charm-bracelets/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/bracelets/",
-          "https://au.pandora.net/en/bracelets/category/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 2970,
-        "price_base_thb": 2970,
         "price_adjustment_thb": null,
         "market_gap_thb": null,
         "market_thb": null,
@@ -42957,10 +42682,6 @@
           {
             "value": "15",
             "available": true
-          },
-          {
-            "value": "23",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:11:33.996Z",
@@ -44041,48 +43762,6 @@
       },
       {
         "shop": "pandora",
-        "id": "593681C00",
-        "name": "Studded Clasp & Chain Bracelet",
-        "price": "$66.00",
-        "originalPrice": "$83.00",
-        "salePrice": "$66.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw46e400f5/productimages/main_rect_base/593681C00_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw51f70b98/productimages/modeldetailshot_rect/Q125_A_PDP_MODEL_SINGLE_61_1x1_RGB_bracelet.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/bracelets/chain-bracelets/studded-clasp-chain-bracelet/593681C00.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "23",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw51f70b98/productimages/modeldetailshot_rect/Q125_A_PDP_MODEL_SINGLE_61_1x1_RGB_bracelet.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3a17ff4a/productimages/main_rect_center/593681C00_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwae6ea773/productimages/singlepackshot_rect_center/593681C00_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw2305f35c/productimages/styledmodelimage_rect/Q125_A_PDP_MODEL_STYLED_16_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3ba3ec8b/productimages/singlepackshot_rect_center/593681C00_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/bracelets/chain-bracelets/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/bracelets/",
-          "https://au.pandora.net/en/bracelets/category/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1980,
-        "price_base_thb": 1980,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 2490,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "569285C00",
         "name": "Heart T-Bar Snake Chain Bracelet",
         "price": "$156.00",
@@ -44306,44 +43985,6 @@
       },
       {
         "shop": "pandora",
-        "id": "593361C01",
-        "name": "Disney The Lion King Clasp Pandora Moments Braided Leather Bracelet",
-        "price": "$44.00",
-        "originalPrice": "$55.00",
-        "salePrice": "$44.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwd9100a1a/productimages/main_rect_base/593361C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/promotions/eligible-products/disney-the-lion-king-clasp-pandora-moments-braided-leather-bracelet/593361C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "20.5",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1d8903f0/productimages/main_rect_center/593361C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe295f6f4/productimages/singlepackshot_rect_center/593361C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw89651897/productimages/styledmodelimage_rect/Q224_D_PDP_Model_Styled_29_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/promotions/eligible-products/",
-          "https://au.pandora.net/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1320,
-        "price_base_thb": 1320,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1650,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "553737C01",
         "name": "Pandora Era Bezel Lab-Grown Diamond Dangle Paperclip Chain Bracelet",
         "price": "$789.00",
@@ -44496,7 +44137,7 @@
         "sizes": [
           {
             "value": "21",
-            "available": true
+            "available": false
           },
           {
             "value": "23",
@@ -47519,7 +47160,7 @@
           },
           {
             "value": "60",
-            "available": true
+            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -50355,23 +49996,15 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
-            "available": true
+            "available": false
           },
           {
             "value": "54",
             "available": true
           },
           {
-            "value": "56",
-            "available": true
-          },
-          {
             "value": "58",
-            "available": true
+            "available": false
           },
           {
             "value": "60",
@@ -51234,7 +50867,7 @@
           },
           {
             "value": "58",
-            "available": false
+            "available": true
           },
           {
             "value": "60",
@@ -51629,24 +51262,12 @@
         "link": "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/celestial-sparkling-star-solitaire-ring/190026C01.html?product_finding_method=plp",
         "sizes": [
           {
-            "value": "48",
-            "available": false
-          },
-          {
-            "value": "50",
-            "available": true
-          },
-          {
-            "value": "56",
-            "available": false
-          },
-          {
             "value": "58",
             "available": true
           },
           {
             "value": "60",
-            "available": true
+            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -52519,10 +52140,6 @@
           {
             "value": "50",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -53116,10 +52733,6 @@
           },
           {
             "value": "56",
-            "available": true
-          },
-          {
-            "value": "58",
             "available": true
           },
           {
@@ -53976,11 +53589,11 @@
           },
           {
             "value": "52",
-            "available": false
+            "available": true
           },
           {
             "value": "54",
-            "available": true
+            "available": false
           },
           {
             "value": "56",
@@ -57654,10 +57267,6 @@
           {
             "value": "58",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -59241,10 +58850,6 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
             "available": true
           },
           {
@@ -61320,60 +60925,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 2370,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "193322C01",
-        "name": "Texture & Stones Ring",
-        "price": "$20.00",
-        "originalPrice": "$25.00",
-        "salePrice": "$20.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw13445201/productimages/main_rect_base/193322C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbf9c1cf8/productimages/modeldetailshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB_ring.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/rings/stackable-rings/texture-stones-ring/193322C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "54",
-            "available": false
-          },
-          {
-            "value": "58",
-            "available": true
-          },
-          {
-            "value": "62",
-            "available": true
-          },
-          {
-            "value": "64",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbf9c1cf8/productimages/modeldetailshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB_ring.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw731825a8/productimages/main_rect_center/193322C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwd200e145/productimages/modelshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw8a877464/productimages/singlepackshot_rect_center/193322C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7e04a59a/productimages/styledmodelimage_rect/2025Q3E_collection_pme_go_ac_tp_pdp_model_styled_06_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/rings/stackable-rings/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/rings/",
-          "https://au.pandora.net/en/rings/category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 700,
-        "price_base_thb": 700,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 875,
         "th_link": null
       },
       {
@@ -63566,10 +63117,6 @@
             "available": true
           },
           {
-            "value": "58",
-            "available": true
-          },
-          {
             "value": "60",
             "available": true
           }
@@ -64117,58 +63664,6 @@
       },
       {
         "shop": "pandora",
-        "id": "199591C00",
-        "name": "Pandora ME Ring",
-        "price": "$15.00",
-        "originalPrice": "$19.00",
-        "salePrice": "$15.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw34776d4f/productimages/main_rect_base/199591C00_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/rings/stackable-rings/pandora-me-ring/199591C00.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "44",
-            "available": true
-          },
-          {
-            "value": "46",
-            "available": false
-          },
-          {
-            "value": "56",
-            "available": false
-          },
-          {
-            "value": "60",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw14205126/productimages/main_rect_center/199591C00_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw11390e30/productimages/singlepackshot_rect_center/199591C00_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw328f5a7b/productimages/singlepackshot_rect_center/199591C00_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/rings/stackable-rings/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/rings/",
-          "https://au.pandora.net/en/rings/category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 525,
-        "price_base_thb": 525,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 665,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "162392C01",
         "name": "Sparkling Herbarium Cluster Ring",
         "price": "$83.00",
@@ -64646,10 +64141,6 @@
           {
             "value": "52",
             "available": true
-          },
-          {
-            "value": "58",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -64964,10 +64455,6 @@
           },
           {
             "value": "52",
-            "available": true
-          },
-          {
-            "value": "54",
             "available": true
           },
           {
@@ -65403,10 +64890,6 @@
           {
             "value": "58",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -65768,7 +65251,7 @@
           },
           {
             "value": "60",
-            "available": true
+            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -66549,10 +66032,6 @@
             "available": true
           },
           {
-            "value": "52",
-            "available": true
-          },
-          {
             "value": "54",
             "available": true
           }
@@ -66672,10 +66151,6 @@
             "available": true
           },
           {
-            "value": "54",
-            "available": true
-          },
-          {
             "value": "56",
             "available": true
           },
@@ -66766,10 +66241,6 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
             "available": true
           },
           {
@@ -67081,10 +66552,6 @@
             "available": true
           },
           {
-            "value": "52",
-            "available": true
-          },
-          {
             "value": "60",
             "available": true
           },
@@ -67133,14 +66600,6 @@
           {
             "value": "48",
             "available": true
-          },
-          {
-            "value": "50",
-            "available": false
-          },
-          {
-            "value": "52",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -67859,47 +67318,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 1440,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "199400C01",
-        "name": "Sparkling Triple Band Ring",
-        "price": "$40.00",
-        "originalPrice": "$51.00",
-        "salePrice": "$40.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7e4d7380/productimages/main_rect_base/199400C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/sparkling-triple-band-ring/199400C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "50",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwc09a6638/productimages/main_rect_center/199400C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw412ccdde/productimages/singlepackshot_rect_center/199400C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw52e3ade1/productimages/singlepackshot_rect_center/199400C01_V4_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw55ab644e/productimages/singlepackshot_rect_center/199400C01_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/sale/",
-          "https://au.pandora.net/en/sale/shop-by-category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 1200,
-        "price_base_thb": 1200,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1530,
         "th_link": null
       },
       {
@@ -71234,10 +70652,6 @@
           },
           {
             "value": "58",
-            "available": true
-          },
-          {
-            "value": "60",
             "available": true
           }
         ],
@@ -87936,6 +87350,42 @@
       },
       {
         "shop": "pandora",
+        "id": "293019C01",
+        "name": "Round Pavé Halo Stud Earrings",
+        "price": "$69.00",
+        "originalPrice": null,
+        "salePrice": null,
+        "discount": null,
+        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw9cd8bc54/productimages/main_rect_base/293019C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
+        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf8a9293c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_trendinglane_06_1x1_RGB_earring.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
+        "link": "https://au.pandora.net/en/earrings/stud-earrings/round-pave-halo-stud-earrings/293019C01.html?product_finding_method=plp",
+        "sizes": [],
+        "scrapedAt": "2026-12-24T14:20:39.772Z",
+        "images": [
+          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf8a9293c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_trendinglane_06_1x1_RGB_earring.png",
+          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw4d1a9e2c/productimages/main_rect_center/293019C01_RGB.png",
+          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw856aed71/productimages/modelshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_trendinglane_06_1x1_RGB.png",
+          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dweeb212cb/productimages/singlepackshot_rect_center/293019C01_V2_RGB.png"
+        ],
+        "breadcrumbs": [
+          "https://au.pandora.net/en/earrings/stud-earrings/",
+          "https://au.pandora.net/",
+          "https://au.pandora.net/en/earrings/",
+          "https://au.pandora.net/en/earrings/category/"
+        ],
+        "categories": [
+          "earrings"
+        ],
+        "price_normalised": 2070,
+        "price_base_thb": 2070,
+        "price_adjustment_thb": null,
+        "market_gap_thb": null,
+        "market_thb": null,
+        "originalPrice_normalised": null,
+        "th_link": null
+      },
+      {
+        "shop": "pandora",
         "id": "264359C00",
         "name": "Organically Shaped Heart Small Hoop Earrings",
         "price": "$119.00",
@@ -96661,43 +96111,6 @@
       },
       {
         "shop": "pandora",
-        "id": "764339C01",
-        "name": "Key Mini Dangle Charm",
-        "price": "$48.00",
-        "originalPrice": "$69.00",
-        "salePrice": "$48.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe20ff9be/productimages/main_rect_base/764339C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw41d54da0/productimages/modeldetailshot_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_single_07_1x1_RGB_charm.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/charms/dangle-charms/key-mini-dangle-charm/764339C01.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw41d54da0/productimages/modeldetailshot_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_single_07_1x1_RGB_charm.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw937554bc/productimages/main_rect_center/764339C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7540b35f/productimages/singlepackshot_rect_center/764339C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw880334e8/productimages/styledmodelimage_rect/2026Q1A_collection_pme_go_con_ic_pdp_model_styled_01_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw71193bb9/productimages/singlepackshot_rect_center/764339C01_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/charms/dangle-charms/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/charms/",
-          "https://au.pandora.net/en/charms/category/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 1440,
-        "price_base_thb": 1440,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 2070,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "764522C00",
         "name": "Textured Fish Mini Charm",
         "price": "$48.00",
@@ -101824,41 +101237,6 @@
       },
       {
         "shop": "pandora",
-        "id": "793108C01",
-        "name": "Pandora ME Cupid Mini Dangle Charm",
-        "price": "$32.00",
-        "originalPrice": "$41.00",
-        "salePrice": "$32.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbb0a1604/productimages/main_rect_base/793108C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/promotions/eligible-products/pandora-me-cupid-mini-dangle-charm/793108C01.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw6afc25fe/productimages/main_rect_center/793108C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw2d51aa9a/productimages/singlepackshot_rect_center/793108C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7b03794f/productimages/styledmodelimage_rect/Q125_A_PDP_MODEL_STYLED_20_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1b8cc10d/productimages/singlepackshot_rect_center/793108C01_V3_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw368168ae/productimages/styledmodelimage_rect/SS24_A_PDP_Model_Styled_04_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/promotions/eligible-products/",
-          "https://au.pandora.net/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 960,
-        "price_base_thb": 960,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1230,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "790064C01",
         "name": "April Cubic Zirconia Birthstone Eternity Circle Charm",
         "price": "$30.00",
@@ -103102,43 +102480,6 @@
       },
       {
         "shop": "pandora",
-        "id": "793125C07",
-        "name": "July Crystal Birthstone Eternity Circle Dangle Charm",
-        "price": "$30.00",
-        "originalPrice": "$38.00",
-        "salePrice": "$30.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf5c75bc0/productimages/main_rect_base/793125C07_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1299321a/productimages/modeldetailshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB_charm.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/jewellery/birthstone-jewellery/july-crystal-birthstone-eternity-circle-dangle-charm/793125C07.html?product_finding_method=plp",
-        "sizes": [],
-        "scrapedAt": "2026-12-24T14:08:51.984Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1299321a/productimages/modeldetailshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB_charm.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw46cd2112/productimages/main_rect_center/793125C07_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwb22b8570/productimages/modelshot_rect/Q124_B_PDP_Model_Single_14_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf36801a2/productimages/singlepackshot_rect_center/793125C07_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw25f8ba88/productimages/styledmodelimage_rect/Q124_B_PDP_Model_Styled_08_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwf8b6bf1f/productimages/singlepackshot_rect_center/793125C07_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/jewellery/birthstone-jewellery/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/jewellery/"
-        ],
-        "categories": [
-          "charms"
-        ],
-        "price_normalised": 1050,
-        "price_base_thb": 1050,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1140,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "793821C01",
         "name": "Coral-coloured Shell Double Dangle Charm",
         "price": "$55.00",
@@ -104277,56 +103618,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 5070,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "580719",
-        "name": "Heart & Snake Chain Bracelet",
-        "price": "$51.00",
-        "originalPrice": "$64.00",
-        "salePrice": "$51.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3b531d19/productimages/main_rect_base/580719_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw80d6155c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4_bracelet.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/bracelets/chain-bracelets/heart-snake-chain-bracelet/580719.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "16",
-            "available": false
-          },
-          {
-            "value": "19",
-            "available": true
-          },
-          {
-            "value": "20",
-            "available": false
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw80d6155c/productimages/modeldetailshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4_bracelet.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe5349846/productimages/main_rect_center/580719_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw42f20927/productimages/modelshot_rect/2025Q3E_collection_moments_go_ac_tp_pdp_model_besteller_15_RGB_High_3x4.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw8a8bc674/productimages/singlepackshot_rect_center/580719_V2_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/bracelets/chain-bracelets/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/bracelets/",
-          "https://au.pandora.net/en/bracelets/category/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1850,
-        "price_base_thb": 1530,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1920,
-        "price_source": "override",
         "th_link": null
       },
       {
@@ -105712,10 +105003,6 @@
           {
             "value": "15",
             "available": true
-          },
-          {
-            "value": "23",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:11:33.996Z",
@@ -106350,48 +105637,6 @@
       },
       {
         "shop": "pandora",
-        "id": "593681C00",
-        "name": "Studded Clasp & Chain Bracelet",
-        "price": "$66.00",
-        "originalPrice": "$83.00",
-        "salePrice": "$66.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw46e400f5/productimages/main_rect_base/593681C00_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw51f70b98/productimages/modeldetailshot_rect/Q125_A_PDP_MODEL_SINGLE_61_1x1_RGB_bracelet.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/bracelets/chain-bracelets/studded-clasp-chain-bracelet/593681C00.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "23",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw51f70b98/productimages/modeldetailshot_rect/Q125_A_PDP_MODEL_SINGLE_61_1x1_RGB_bracelet.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3a17ff4a/productimages/main_rect_center/593681C00_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwae6ea773/productimages/singlepackshot_rect_center/593681C00_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw2305f35c/productimages/styledmodelimage_rect/Q125_A_PDP_MODEL_STYLED_16_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw3ba3ec8b/productimages/singlepackshot_rect_center/593681C00_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/bracelets/chain-bracelets/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/bracelets/",
-          "https://au.pandora.net/en/bracelets/category/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1980,
-        "price_base_thb": 1980,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 2490,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "569285C00",
         "name": "Heart T-Bar Snake Chain Bracelet",
         "price": "$156.00",
@@ -106567,44 +105812,6 @@
       },
       {
         "shop": "pandora",
-        "id": "593361C01",
-        "name": "Disney The Lion King Clasp Pandora Moments Braided Leather Bracelet",
-        "price": "$44.00",
-        "originalPrice": "$55.00",
-        "salePrice": "$44.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwd9100a1a/productimages/main_rect_base/593361C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/promotions/eligible-products/disney-the-lion-king-clasp-pandora-moments-braided-leather-bracelet/593361C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "20.5",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:11:33.996Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw1d8903f0/productimages/main_rect_center/593361C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwe295f6f4/productimages/singlepackshot_rect_center/593361C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw89651897/productimages/styledmodelimage_rect/Q224_D_PDP_Model_Styled_29_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/promotions/eligible-products/",
-          "https://au.pandora.net/"
-        ],
-        "categories": [
-          "bracelets"
-        ],
-        "price_normalised": 1320,
-        "price_base_thb": 1320,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1650,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "569493C00",
         "name": "Pandora Signature I-D Open Bangle",
         "price": "$108.00",
@@ -106708,7 +105915,7 @@
         "sizes": [
           {
             "value": "21",
-            "available": true
+            "available": false
           },
           {
             "value": "23",
@@ -108688,23 +107895,15 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
-            "available": true
+            "available": false
           },
           {
             "value": "54",
             "available": true
           },
           {
-            "value": "56",
-            "available": true
-          },
-          {
             "value": "58",
-            "available": true
+            "available": false
           },
           {
             "value": "60",
@@ -109094,24 +108293,12 @@
         "link": "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/celestial-sparkling-star-solitaire-ring/190026C01.html?product_finding_method=plp",
         "sizes": [
           {
-            "value": "48",
-            "available": false
-          },
-          {
-            "value": "50",
-            "available": true
-          },
-          {
-            "value": "56",
-            "available": false
-          },
-          {
             "value": "58",
             "available": true
           },
           {
             "value": "60",
-            "available": true
+            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -109227,10 +108414,6 @@
           {
             "value": "50",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -109357,10 +108540,6 @@
           },
           {
             "value": "56",
-            "available": true
-          },
-          {
-            "value": "58",
             "available": true
           },
           {
@@ -110502,10 +109681,6 @@
           {
             "value": "58",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -111174,10 +110349,6 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
             "available": true
           },
           {
@@ -111896,60 +111067,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 2370,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "193322C01",
-        "name": "Texture & Stones Ring",
-        "price": "$20.00",
-        "originalPrice": "$25.00",
-        "salePrice": "$20.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw13445201/productimages/main_rect_base/193322C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbf9c1cf8/productimages/modeldetailshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB_ring.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "link": "https://au.pandora.net/en/rings/stackable-rings/texture-stones-ring/193322C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "54",
-            "available": false
-          },
-          {
-            "value": "58",
-            "available": true
-          },
-          {
-            "value": "62",
-            "available": true
-          },
-          {
-            "value": "64",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwbf9c1cf8/productimages/modeldetailshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB_ring.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw731825a8/productimages/main_rect_center/193322C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwd200e145/productimages/modelshot_rect/Q224_D_PDP_Model_Single_21_1x1_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw8a877464/productimages/singlepackshot_rect_center/193322C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7e04a59a/productimages/styledmodelimage_rect/2025Q3E_collection_pme_go_ac_tp_pdp_model_styled_06_1x1_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/rings/stackable-rings/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/rings/",
-          "https://au.pandora.net/en/rings/category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 700,
-        "price_base_thb": 700,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 875,
         "th_link": null
       },
       {
@@ -113113,58 +112230,6 @@
       },
       {
         "shop": "pandora",
-        "id": "199591C00",
-        "name": "Pandora ME Ring",
-        "price": "$15.00",
-        "originalPrice": "$19.00",
-        "salePrice": "$15.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw34776d4f/productimages/main_rect_base/199591C00_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/rings/stackable-rings/pandora-me-ring/199591C00.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "44",
-            "available": true
-          },
-          {
-            "value": "46",
-            "available": false
-          },
-          {
-            "value": "56",
-            "available": false
-          },
-          {
-            "value": "60",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw14205126/productimages/main_rect_center/199591C00_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw11390e30/productimages/singlepackshot_rect_center/199591C00_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw328f5a7b/productimages/singlepackshot_rect_center/199591C00_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/rings/stackable-rings/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/rings/",
-          "https://au.pandora.net/en/rings/category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 525,
-        "price_base_thb": 525,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 665,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
         "id": "162392C01",
         "name": "Sparkling Herbarium Cluster Ring",
         "price": "$83.00",
@@ -113500,10 +112565,6 @@
           {
             "value": "52",
             "available": true
-          },
-          {
-            "value": "58",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -113818,10 +112879,6 @@
           },
           {
             "value": "52",
-            "available": true
-          },
-          {
-            "value": "54",
             "available": true
           },
           {
@@ -114257,10 +113314,6 @@
           {
             "value": "58",
             "available": true
-          },
-          {
-            "value": "60",
-            "available": true
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -114556,7 +113609,7 @@
           },
           {
             "value": "60",
-            "available": true
+            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -114773,10 +113826,6 @@
             "available": true
           },
           {
-            "value": "52",
-            "available": true
-          },
-          {
             "value": "54",
             "available": true
           }
@@ -114896,10 +113945,6 @@
             "available": true
           },
           {
-            "value": "54",
-            "available": true
-          },
-          {
             "value": "56",
             "available": true
           },
@@ -114953,10 +113998,6 @@
           },
           {
             "value": "50",
-            "available": true
-          },
-          {
-            "value": "52",
             "available": true
           },
           {
@@ -115202,10 +114243,6 @@
             "available": true
           },
           {
-            "value": "52",
-            "available": true
-          },
-          {
             "value": "60",
             "available": true
           },
@@ -115254,14 +114291,6 @@
           {
             "value": "48",
             "available": true
-          },
-          {
-            "value": "50",
-            "available": false
-          },
-          {
-            "value": "52",
-            "available": false
           }
         ],
         "scrapedAt": "2026-12-24T14:16:02.852Z",
@@ -115910,47 +114939,6 @@
         "market_gap_thb": null,
         "market_thb": null,
         "originalPrice_normalised": 1440,
-        "th_link": null
-      },
-      {
-        "shop": "pandora",
-        "id": "199400C01",
-        "name": "Sparkling Triple Band Ring",
-        "price": "$40.00",
-        "originalPrice": "$51.00",
-        "salePrice": "$40.00",
-        "discount": null,
-        "primaryImage": "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw7e4d7380/productimages/main_rect_base/199400C01_RGB.jpg?q=70&sfrm=png&bgcolor=F7F7F7",
-        "hoverImage": "",
-        "link": "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/sparkling-triple-band-ring/199400C01.html?product_finding_method=plp",
-        "sizes": [
-          {
-            "value": "50",
-            "available": true
-          }
-        ],
-        "scrapedAt": "2026-12-24T14:16:02.852Z",
-        "images": [
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dwc09a6638/productimages/main_rect_center/199400C01_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw412ccdde/productimages/singlepackshot_rect_center/199400C01_V2_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw52e3ade1/productimages/singlepackshot_rect_center/199400C01_V4_RGB.png",
-          "https://au.pandora.net/dw/image/v2/BKNF_PRD/on/demandware.static/-/Sites-pandora-master-catalog/default/dw55ab644e/productimages/singlepackshot_rect_center/199400C01_V3_RGB.png"
-        ],
-        "breadcrumbs": [
-          "https://au.pandora.net/en/sale/shop-by-category/shop-all-sale/",
-          "https://au.pandora.net/",
-          "https://au.pandora.net/en/sale/",
-          "https://au.pandora.net/en/sale/shop-by-category/"
-        ],
-        "categories": [
-          "rings"
-        ],
-        "price_normalised": 1200,
-        "price_base_thb": 1200,
-        "price_adjustment_thb": null,
-        "market_gap_thb": null,
-        "market_thb": null,
-        "originalPrice_normalised": 1530,
         "th_link": null
       },
       {
@@ -119060,10 +118048,6 @@
           },
           {
             "value": "58",
-            "available": true
-          },
-          {
-            "value": "60",
             "available": true
           }
         ],
