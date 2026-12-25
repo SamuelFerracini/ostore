@@ -241,6 +241,8 @@ export default {
   "poster.layout": "เลย์เอาต์",
   "poster.columns": "จำนวนคอลัมน์",
   "poster.gap": "ระยะห่างระหว่างรูป",
+  "poster.pagePadding": "ระยะขอบโปสเตอร์",
+  "poster.gridPadding": "ระยะเว้นเหนือและใต้ตารางรูป",
   "poster.radius": "ความมนของมุม",
   "poster.tileColor": "พื้นหลังรูปสินค้า",
   "poster.pricePosition": "ตำแหน่งราคา",

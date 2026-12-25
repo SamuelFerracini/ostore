@@ -63,3 +63,20 @@ test("bold is 800 for Kanit and the heaviest bundled weight elsewhere", () => {
     assert.equal(posterFontWeight(font, "semibold"), 600);
   }
 });
+
+test("page and grid padding default to 100, also in looks saved without them", () => {
+  const { pagePadding, gridPadding } = defaultPosterStyle().layout;
+  assert.deepEqual([pagePadding, gridPadding], [100, 100]);
+  const old = readPosterStyle('{"layout":{"columns":4,"gap":50}}').layout;
+  assert.deepEqual([old.columns, old.gap, old.pagePadding, old.gridPadding], [4, 50, 100, 100]);
+});
+
+test("page and grid padding keep 0 to 150 and drop anything else", () => {
+  const read = (value) => {
+    const saved = { layout: { pagePadding: value, gridPadding: value } };
+    const { pagePadding, gridPadding } = readPosterStyle(JSON.stringify(saved)).layout;
+    return [pagePadding, gridPadding];
+  };
+  for (const value of [0, 150]) assert.deepEqual(read(value), [value, value]);
+  for (const value of [-5, 155, "50", null]) assert.deepEqual(read(value), [100, 100]);
+});

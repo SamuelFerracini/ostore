@@ -178,6 +178,8 @@ const rootStyle = computed(() => {
   return {
     width: px(props.width),
     height: px(props.height),
+    "--page-pad": layout.pagePadding / 100,
+    "--grid-pad": layout.gridPadding / 100,
     "--bg": background.color,
     "--circle-color": background.circleColor,
     "--circle": px((grid.value.circle * background.circleSize) / 100),
@@ -307,13 +309,13 @@ const onPhotoError = (item) => {
 
 <style scoped>
 .poster {
-  --pad-x: 64px;
+  --pad-x: calc(64px * var(--page-pad));
 
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 72px var(--pad-x) 60px;
+  padding: calc(72px * var(--page-pad)) var(--pad-x) calc(60px * var(--page-pad));
   background: var(--bg);
 }
 .poster--story {
@@ -331,19 +333,37 @@ const onPhotoError = (item) => {
   object-fit: cover;
 }
 
-/* Sits in the top padding. The margins and one line of 24px text add up to
-   zero, so only a larger or longer credit pushes the title down. */
+/* Sits in the top padding. At 100% page padding and above, the margins and one
+   line of 24px text add up to zero or more, so the title does not move up into
+   it. Below that the bottom margin stops at 0 and the credit takes its own room. */
 .poster__credit {
   position: relative;
   z-index: 2;
   flex: none;
-  margin: -44px -28px 15.2px;
+  margin: calc(-44px * var(--page-pad)) calc(-28px * var(--page-pad))
+    max(0px, calc(44px * var(--page-pad) - 28.8px));
   line-height: 1.2;
   overflow-wrap: break-word;
 }
 .poster--story .poster__credit {
   margin-top: -50px;
   margin-bottom: 21.2px;
+}
+
+/* With little page padding, Thai marks above and below a line (and the footer
+   outline) reach past the poster and get cut off. These keep room for them and
+   add nothing at 100%. Story keeps its own top and bottom space. */
+.poster:not(.poster--story) .poster__credit {
+  padding-top: max(0px, calc(0.3em - 28px * var(--page-pad)));
+}
+.poster:not(.poster--story) .poster__head:not(.poster__credit + .poster__head) > :first-child {
+  padding-top: max(0px, calc(0.45em - 72px * var(--page-pad)));
+}
+.poster__footer {
+  margin-inline: max(0px, calc(0.12em - var(--pad-x)));
+}
+.poster:not(.poster--story) .poster__footer {
+  margin-bottom: max(0px, calc(0.58em - 60px * var(--page-pad)));
 }
 
 /* Text sits above the circle when the circle reaches past the grid. */
@@ -371,7 +391,7 @@ const onPhotoError = (item) => {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
-  margin: 36px 0;
+  margin: calc(36px * var(--grid-pad)) 0;
   display: flex;
   align-items: center;
   justify-content: center;

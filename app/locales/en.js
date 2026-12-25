@@ -241,6 +241,8 @@ export default {
   "poster.layout": "Layout",
   "poster.columns": "Columns",
   "poster.gap": "Space between photos",
+  "poster.pagePadding": "Page padding",
+  "poster.gridPadding": "Space above and below the grid",
   "poster.radius": "Rounded corners",
   "poster.tileColor": "Photo background",
   "poster.pricePosition": "Price position",

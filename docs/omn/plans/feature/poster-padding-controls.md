@@ -50,12 +50,12 @@ Out of scope: separate sliders per side, changes to the gap slider, and changes 
 
 ## Done when
 
-- [ ] Both sliders update the preview live, and the values survive a reload, a saved named style and a reset.
+- [x] Both sliders update the preview live, and the values survive a reload, a saved named style and a reset.
 
-- [ ] At 100% the poster looks the same as before in feed, square and story.
+- [x] At 100% the poster looks the same as before in feed, square and story.
 
-- [ ] At 0% in all three sizes, the credit and title do not overlap, no text is cut off at the edges, and the photos grow where there is room.
+- [x] At 0% in all three sizes, the credit and title do not overlap, no text is cut off at the edges, and the photos grow where there is room.
 
-- [ ] The tests in `tests/posterStyle.test.mjs` cover the defaults, out-of-range values and old saved looks without the new values. `npm test` passes.
+- [x] The tests in `tests/posterStyle.test.mjs` cover the defaults, out-of-range values and old saved looks without the new values. `npm test` passes.
 
-- [ ] Checked with Claude in Chrome on the worktree's own dev server (`npm run dev`, on a free port): preview at 0%, 100% and 150%, plus one downloaded PNG that matches the preview. If admin access blocks the check, ask the user instead of working around it.
+- [x] Checked with Claude in Chrome on the worktree's own dev server (`npm run dev`, on a free port): preview at 0%, 100% and 150%, plus one downloaded PNG that matches the preview. If admin access blocks the check, ask the user instead of working around it.
