@@ -284,6 +284,16 @@ const download = async () => {
               :range="POSTER_RANGES.gap"
             />
             <PosterRange
+              v-model="look.layout.pagePadding"
+              :label="t('poster.pagePadding')"
+              :range="POSTER_RANGES.pagePadding"
+            />
+            <PosterRange
+              v-model="look.layout.gridPadding"
+              :label="t('poster.gridPadding')"
+              :range="POSTER_RANGES.gridPadding"
+            />
+            <PosterRange
               v-model="look.layout.radius"
               :label="t('poster.radius')"
               :range="POSTER_RANGES.radius"

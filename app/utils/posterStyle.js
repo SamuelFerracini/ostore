@@ -56,6 +56,9 @@ export const POSTER_RANGES = {
   credit: { min: 16, max: 48 },
   // % of the automatic gap.
   gap: { min: 0, max: 250, step: 10 },
+  // % of the usual space at the poster's edges, and above and below the grid.
+  pagePadding: { min: 0, max: 150, step: 5 },
+  gridPadding: { min: 0, max: 150, step: 5 },
   radius: { min: 0, max: 160, step: 4 },
   // % of the automatic circle.
   circleSize: { min: 40, max: 160, step: 5 },
@@ -106,6 +109,8 @@ const STYLE_RULES = {
   layout: {
     columns: choice(3, POSTER_COLUMNS),
     gap: range(100, POSTER_RANGES.gap),
+    pagePadding: range(100, POSTER_RANGES.pagePadding),
+    gridPadding: range(100, POSTER_RANGES.gridPadding),
     radius: range(24, POSTER_RANGES.radius),
     tileColor: color(PHOTO_TILE_COLOR),
     pricePosition: choice("under", POSTER_PRICE_POSITIONS),
