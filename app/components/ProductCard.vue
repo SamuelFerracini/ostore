@@ -374,6 +374,7 @@ const onCta = (product) => {
           />
           {{ t("card.addToCart") }}
         </button>
+        <LazySalesAddButton v-if="isAdmin" :product="product" />
       </div>
     </div>
   </article>

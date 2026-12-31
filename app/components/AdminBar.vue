@@ -16,6 +16,7 @@ useHead({
     class="sticky top-0 z-50 flex h-9 w-full items-center justify-between gap-3 bg-[#b42318] px-3 text-sm font-semibold text-white lg:px-5"
   >
     <span class="truncate uppercase tracking-wide">{{ t("admin.bar") }}</span>
+    <LazySalesLink class="ml-auto" />
     <button
       type="button"
       :aria-label="t('admin.exitLabel')"
