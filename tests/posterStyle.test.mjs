@@ -80,3 +80,14 @@ test("page and grid padding keep 0 to 150 and drop anything else", () => {
   for (const value of [0, 150]) assert.deepEqual(read(value), [value, value]);
   for (const value of [-5, 155, "50", null]) assert.deepEqual(read(value), [100, 100]);
 });
+
+test("products per page is 12 by default, also in looks saved without it", () => {
+  assert.equal(defaultPosterStyle().layout.perPage, 12);
+  assert.equal(readPosterStyle('{"layout":{"columns":4}}').layout.perPage, 12);
+});
+
+test("products per page keeps whole numbers from 1 to 24 only", () => {
+  const read = (perPage) => readPosterStyle(JSON.stringify({ layout: { perPage } })).layout.perPage;
+  for (const value of [1, 7, 24]) assert.equal(read(value), value);
+  for (const value of [0, 25, -1, 2.5, "8", null]) assert.equal(read(value), 12);
+});
