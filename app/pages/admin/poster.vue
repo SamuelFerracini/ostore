@@ -87,6 +87,29 @@ watch(
     page.value = n;
   },
 );
+// Left and right arrows turn the page, unless the key belongs to a control or
+// to a picture or badge on the preview.
+useEventListener("keydown", (event) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!step || exporting.value || event.defaultPrevented) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.closest?.("input, textarea, select, [data-element]")) return;
+  page.value = current.value.page + step;
+});
+
+// The product list scrolls in its own box and follows the page shown.
+const list = ref(null);
+watch(
+  () => current.value.page,
+  (n) => {
+    const head = list.value?.querySelector(`[data-page="${n}"]`);
+    // Measured from the page's first row: a stuck header reports where it is
+    // stuck, not where it belongs. 8px is the gap between them.
+    const row = head?.nextElementSibling;
+    if (row) list.value.scrollTo({ top: row.offsetTop - head.offsetHeight - 8 });
+  },
+  { flush: "post" },
+);
 const startsPage = (i) => current.value.pages > 1 && i % look.layout.perPage === 0;
 
 // Preview: scale the full-size poster down to fit the column and the screen.
@@ -101,7 +124,8 @@ const scale = computed(() => {
   const w = compact.value ? windowWidth.value * 0.42 : frameWidth.value || 360;
   const h = compact.value
     ? Math.max(170, windowHeight.value * 0.28)
-    : Math.max(320, windowHeight.value - 200);
+    : // The pager above the poster needs room too.
+      Math.max(320, windowHeight.value - (current.value.pages > 1 ? 290 : 200));
   return Math.min(1, w / size.value.width, h / size.value.height);
 });
 const scaledBox = computed(() => ({
@@ -199,7 +223,7 @@ const saveFile = (blob, name) => {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
 
-// Saves the page in view, or every page one after another. Each page is drawn
+// Saves the page in view as a PNG, or every page in one ZIP. Each page is drawn
 // in the preview first, so the controls are locked while this runs.
 const download = async (all = false) => {
   if (!poster.value || exporting.value || !items.value.length) return;
@@ -216,6 +240,9 @@ const download = async (all = false) => {
     }
     const date = new Date().toISOString().slice(0, 10);
     const list = all ? Array.from({ length: pages }, (_, i) => i + 1) : [viewing];
+    const { width, height } = size.value;
+    const file = { size: fields.size, width, height, date, pages };
+    const made = [];
     for (const n of list) {
       if (all) progress.value = { page: n, pages };
       page.value = n;
@@ -235,10 +262,14 @@ const download = async (all = false) => {
       }
       const blob = await renderPng(node);
       if (closed) return;
-      const { width, height } = size.value;
-      saveFile(blob, posterFileName({ size: fields.size, width, height, date, page: n, pages }));
-      // Browsers can drop downloads that start too close together.
-      if (all) await new Promise((resolve) => setTimeout(resolve, 500));
+      const name = posterFileName({ ...file, page: n });
+      if (!all) saveFile(blob, name);
+      else made.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    // One file, so the browser asks once.
+    if (all && !closed) {
+      const zip = new Blob(zipParts(made), { type: "application/zip" });
+      saveFile(zip, posterFileName({ ...file, pages: 1 }).replace(/png$/, "zip"));
     }
   } catch (e) {
     exportError.value = t("poster.exportFailed", { msg: e?.message || String(e) });
@@ -466,17 +497,25 @@ const download = async (all = false) => {
             <NuxtLink to="/products" class="btn btn--gold">{{ t("poster.browse") }}</NuxtLink>
           </div>
 
-          <ol v-else class="list">
+          <ol v-else ref="list" class="list">
             <template v-for="(item, i) in items" :key="item.id">
-              <li v-if="startsPage(i)" class="list__page">
-                {{ t("poster.pageStart", { page: i / look.layout.perPage + 1 }) }}
+              <li v-if="startsPage(i)" class="list__page" :data-page="i / look.layout.perPage + 1">
+                <button
+                  type="button"
+                  class="list__page-btn"
+                  :aria-current="current.page === i / look.layout.perPage + 1 ? 'page' : undefined"
+                  @click="page = i / look.layout.perPage + 1"
+                >
+                  {{ t("poster.pageStart", { page: i / look.layout.perPage + 1 }) }}
+                  <UIcon name="i-heroicons-eye-20-solid" size="16" aria-hidden="true" />
+                </button>
               </li>
               <li
                 class="row"
                 :class="{ 'row--failed': failed.has(item.id) }"
               >
                 <span class="row__n">{{ i + 1 }}</span>
-                <img :src="posterImageSrc(item.primaryImage)" alt="" class="row__thumb" />
+                <img :src="posterImageSrc(item.primaryImage)" alt="" loading="lazy" class="row__thumb" />
                 <div class="row__body">
                   <p class="row__name" :title="item.name">{{ item.name }}</p>
                   <textarea
@@ -582,30 +621,61 @@ const download = async (all = false) => {
           {{ t("poster.imagesFailed", { n: failedCount }) }}
         </p>
 
+        <nav
+          v-if="current.pages > 1"
+          class="pager"
+          :aria-label="t('poster.pagesAria')"
+          :inert="exporting || undefined"
+        >
+          <button
+            type="button"
+            class="icon-btn pager__btn"
+            :disabled="current.page === 1"
+            :aria-label="t('poster.pageFirst')"
+            @click="page = 1"
+          >
+            <UIcon name="i-heroicons-chevron-double-left-20-solid" size="20" />
+          </button>
+          <button
+            type="button"
+            class="icon-btn pager__btn"
+            :disabled="current.page === 1"
+            :aria-label="t('poster.pagePrevious')"
+            @click="page = current.page - 1"
+          >
+            <UIcon name="i-heroicons-chevron-left-20-solid" size="20" />
+          </button>
+          <select
+            class="pager__select"
+            :value="current.page"
+            :aria-label="t('poster.pageJump')"
+            @change="page = Number($event.target.value)"
+          >
+            <option v-for="n in current.pages" :key="n" :value="n">
+              {{ t("poster.pageOf", { page: n, pages: current.pages }) }}
+            </option>
+          </select>
+          <button
+            type="button"
+            class="icon-btn pager__btn"
+            :disabled="current.page === current.pages"
+            :aria-label="t('poster.pageNext')"
+            @click="page = current.page + 1"
+          >
+            <UIcon name="i-heroicons-chevron-right-20-solid" size="20" />
+          </button>
+          <button
+            type="button"
+            class="icon-btn pager__btn"
+            :disabled="current.page === current.pages"
+            :aria-label="t('poster.pageLast')"
+            @click="page = current.pages"
+          >
+            <UIcon name="i-heroicons-chevron-double-right-20-solid" size="20" />
+          </button>
+        </nav>
+
         <div class="preview-stage" :inert="exporting || undefined">
-          <nav v-if="current.pages > 1" class="pager" :aria-label="t('poster.pagesAria')">
-            <button
-              type="button"
-              class="icon-btn"
-              :disabled="current.page === 1"
-              :aria-label="t('poster.pagePrevious')"
-              @click="page = current.page - 1"
-            >
-              <UIcon name="i-heroicons-chevron-left-20-solid" size="20" />
-            </button>
-            <p class="pager__text" aria-live="polite">
-              {{ t("poster.pageOf", { page: current.page, pages: current.pages }) }}
-            </p>
-            <button
-              type="button"
-              class="icon-btn"
-              :disabled="current.page === current.pages"
-              :aria-label="t('poster.pageNext')"
-              @click="page = current.page + 1"
-            >
-              <UIcon name="i-heroicons-chevron-right-20-solid" size="20" />
-            </button>
-          </nav>
           <div ref="frame" class="preview-frame">
             <div class="preview-box" :style="scaledBox" @click="onPreviewClick">
               <div class="preview-clip">
@@ -729,6 +799,9 @@ const download = async (all = false) => {
   .builder__preview--compact .preview-bar .btn {
     @apply px-3 text-[14px];
   }
+  .builder__preview--compact .pager {
+    @apply order-first col-span-2 mb-2;
+  }
   .builder__preview--compact .preview-error {
     @apply order-3 col-span-2;
   }
@@ -745,13 +818,19 @@ const download = async (all = false) => {
 }
 
 .list {
-  @apply flex flex-col gap-2;
+  @apply relative flex max-h-[70vh] flex-col gap-2 overflow-y-auto pr-1 max-lg:max-h-[50vh];
 }
 .list__page {
-  @apply mt-2 flex items-center gap-3 text-[13px] font-semibold text-muted first:mt-0 after:h-px after:flex-1 after:bg-gold-line dark:text-night-muted dark:after:bg-midnight-line;
+  @apply sticky top-0 z-10 flex-none bg-white dark:bg-midnight-surface;
+}
+.list__page-btn {
+  @apply flex min-h-[36px] w-full items-center gap-2 text-[13px] font-semibold text-muted after:h-px after:flex-1 after:bg-gold-line dark:text-night-muted dark:after:bg-midnight-line;
+}
+.list__page-btn[aria-current] {
+  @apply text-royal dark:text-night-price;
 }
 .row {
-  @apply flex items-start gap-3 rounded-2xl border border-transparent bg-field p-2.5 dark:bg-midnight;
+  @apply flex flex-none items-start gap-3 rounded-2xl border border-transparent bg-field p-2.5 dark:bg-midnight;
 }
 .row--failed {
   @apply border-alizarin-crimson-300;
@@ -808,8 +887,11 @@ const download = async (all = false) => {
 .pager {
   @apply flex items-center justify-center gap-1;
 }
-.pager__text {
-  @apply whitespace-nowrap text-[14px] font-medium tabular-nums text-navy dark:text-night-text;
+.pager__btn {
+  @apply h-11 w-11 flex-none;
+}
+.pager__select {
+  @apply min-h-[44px] min-w-0 rounded-full border border-sky bg-white px-3 text-center text-[16px] font-medium tabular-nums text-navy dark:border-midnight-line dark:bg-midnight-surface dark:text-night-text;
 }
 .preview-frame {
   @apply flex w-full justify-center;

@@ -76,7 +76,7 @@ Use Claude in Chrome to check the pages on your own dev server, started from thi
 
 - [x] In Chrome: 30 picks give pages of 12, 12 and 6. Changing the page size updates them, and the value survives a reload.
 
-- [ ] "Download all pages" on those 30 picks saves 3 correct PNGs, each with its own products. "Download this page" saves only the current one.
+- [x] "Download all pages" on those 30 picks saves 3 correct PNGs, each with its own products. "Download this page" saves only the current one.
 
 - [x] The page controls work at desktop and phone width, in light and dark mode.
 
