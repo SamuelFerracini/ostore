@@ -4,6 +4,8 @@ import websiteStore from "~~/stores/website";
 const route = useRoute();
 const { t } = useLocale();
 const { categoryLabel } = useCategoryLabels();
+const { isAdmin } = useAdmin();
+const poster = usePosterSelection();
 const productsData = ref([]);
 const isLoading = ref(false);
 const hasFetched = ref(false);
@@ -34,6 +36,29 @@ const heading = computed(() => {
   return categoryLabel(category.value);
 });
 
+// Admin: every product of the current list, loaded or not, for Select all.
+const matches = shallowRef([]);
+const indexReady = ref(false);
+let matchRequest = 0;
+watch(
+  () => isAdmin.value && indexReady.value && JSON.stringify(variables.value),
+  async (key) => {
+    const request = ++matchRequest;
+    // Empty while it loads, so a click never acts on the previous list.
+    matches.value = [];
+    if (!key) return;
+    const { items } = await searchProducts({
+      ...variables.value,
+      page: 1,
+      perPage: Number.MAX_SAFE_INTEGER,
+    });
+    if (request === matchRequest) matches.value = items;
+  },
+);
+const toAdd = computed(() => matches.value.filter((p) => !poster.isSelected(p.id)).length);
+const toRemove = computed(() => matches.value.length - toAdd.value);
+const unselectAll = () => poster.removeMany(matches.value.map((p) => p.id));
+
 async function fetch() {
   if (isLoading.value) return;
   isLoading.value = true;
@@ -62,6 +87,7 @@ onMounted(async () => {
   }
 
   await loadProducts();
+  indexReady.value = true;
   await fetch();
   setupObserver();
 });
@@ -174,6 +200,24 @@ const productsEmpty = computed(
       <div class="flex flex-wrap items-center gap-2">
         <ButtonSortBy />
         <PriceFilter />
+        <template v-if="isAdmin">
+          <button
+            type="button"
+            class="filter-pill bulk-pick"
+            :disabled="!toAdd"
+            @click="poster.addMany(matches)"
+          >
+            {{ t("products.selectAll", { n: toAdd }) }}
+          </button>
+          <button
+            type="button"
+            class="filter-pill bulk-pick"
+            :disabled="!toRemove"
+            @click="unselectAll"
+          >
+            {{ t("products.unselectAll", { n: toRemove }) }}
+          </button>
+        </template>
       </div>
     </div>
 
@@ -201,6 +245,10 @@ const productsEmpty = computed(
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 40px 24px;
   }
+}
+
+.bulk-pick {
+  @apply tabular-nums disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-sky disabled:active:scale-100 dark:disabled:hover:border-midnight-line;
 }
 
 .trust-icon {

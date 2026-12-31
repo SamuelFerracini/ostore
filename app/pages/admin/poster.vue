@@ -77,6 +77,18 @@ const pricePositions = computed(() => choices(POSTER_PRICE_POSITIONS, "poster.pr
 
 const size = computed(() => POSTER_SIZES[fields.size]);
 
+// The picks, split into pages. The preview shows one.
+const page = ref(1);
+const current = computed(() => posterPage(items.value, page.value, look.layout.perPage));
+// Fewer picks or bigger pages can leave the page past the end.
+watch(
+  () => current.value.page,
+  (n) => {
+    page.value = n;
+  },
+);
+const startsPage = (i) => current.value.pages > 1 && i % look.layout.perPage === 0;
+
 // Preview: scale the full-size poster down to fit the column and the screen.
 // On a phone it stays in view above the controls, small enough to leave room.
 const frame = ref(null);
@@ -116,6 +128,12 @@ const failedCount = computed(
 const poster = ref(null);
 const exporting = ref(false);
 const exportError = ref("");
+// { page, pages } while "Download all pages" runs.
+const progress = ref(null);
+let closed = false;
+onBeforeUnmount(() => {
+  closed = true;
+});
 
 const waitForAssets = async (root) => {
   await document.fonts.ready;
@@ -131,64 +149,102 @@ const waitForAssets = async (root) => {
   );
   await Promise.all([...new Set(inUse)].map((font) => document.fonts.load(font, sample)));
   const imgs = [...root.querySelectorAll("img")];
-  await Promise.all(
-    imgs.map((img) =>
-      img.complete
-        ? Promise.resolve()
-        : new Promise((resolve) => {
-            img.addEventListener("load", resolve, { once: true });
-            img.addEventListener("error", resolve, { once: true });
-          }),
-    ),
-  );
-  await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
-  // A font that just loaded changes the label sizes: let the grid settle.
+  do {
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener("load", resolve, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+            }),
+      ),
+    );
+    await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+    // A photo without a see-through version falls back to the usual one.
+    await nextTick();
+  } while (imgs.some((img) => !img.complete));
+  // A font that just loaded changes the label sizes: measure them now and let
+  // the grid settle.
+  poster.value?.measureLabels();
   await new Promise((resolve) => setTimeout(resolve, 100));
   return imgs.filter((img) => !img.naturalWidth).length;
 };
 
-const download = async () => {
-  const node = poster.value?.$el;
-  if (!node || exporting.value || !items.value.length) return;
+const renderPng = (node) =>
+  domToBlob(node, {
+    width: size.value.width,
+    height: size.value.height,
+    scale: 1,
+    type: "image/png",
+    backgroundColor: look.background.color,
+    // The copy gets each computed width cut to two decimals, which can push
+    // the last word of a price or badge onto a second line. Let them size
+    // themselves.
+    onCloneEachNode: (el) => {
+      if (el.classList?.contains("poster__label") || el.classList?.contains("poster__badge")) {
+        el.style.width = "max-content";
+      }
+    },
+  });
+
+const saveFile = (blob, name) => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+
+// Saves the page in view, or every page one after another. Each page is drawn
+// in the preview first, so the controls are locked while this runs.
+const download = async (all = false) => {
+  if (!poster.value || exporting.value || !items.value.length) return;
   exporting.value = true;
   exportError.value = "";
+  selected.value = null;
+  const viewing = current.value.page;
+  const { pages } = current.value;
+  let shown = viewing;
   try {
     if (!(await picturesReady())) {
       exportError.value = t("poster.picture.failed");
       return;
     }
-    const missing = await waitForAssets(node);
-    if (missing) {
-      exportError.value = t("poster.imagesFailed", { n: missing });
-      return;
+    const date = new Date().toISOString().slice(0, 10);
+    const list = all ? Array.from({ length: pages }, (_, i) => i + 1) : [viewing];
+    for (const n of list) {
+      if (all) progress.value = { page: n, pages };
+      page.value = n;
+      await nextTick();
+      if (closed) return;
+      const node = poster.value.$el;
+      const missing = await waitForAssets(node);
+      if (closed) return;
+      if (missing) {
+        // Stay on the page with the problem.
+        shown = n;
+        exportError.value =
+          pages > 1
+            ? t("poster.pageImagesFailed", { n: missing, page: n })
+            : t("poster.imagesFailed", { n: missing });
+        return;
+      }
+      const blob = await renderPng(node);
+      if (closed) return;
+      const { width, height } = size.value;
+      saveFile(blob, posterFileName({ size: fields.size, width, height, date, page: n, pages }));
+      // Browsers can drop downloads that start too close together.
+      if (all) await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    const blob = await domToBlob(node, {
-      width: size.value.width,
-      height: size.value.height,
-      scale: 1,
-      type: "image/png",
-      backgroundColor: look.background.color,
-      // The copy gets each computed width cut to two decimals, which can push
-      // the last word of a price or badge onto a second line. Let them size
-      // themselves.
-      onCloneEachNode: (el) => {
-        if (el.classList?.contains("poster__label") || el.classList?.contains("poster__badge")) {
-          el.style.width = "max-content";
-        }
-      },
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const stamp = new Date().toISOString().slice(0, 10);
-    a.href = url;
-    a.download = `poster-${fields.size}-${size.value.width}x${size.value.height}-${stamp}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
   } catch (e) {
     exportError.value = t("poster.exportFailed", { msg: e?.message || String(e) });
   } finally {
+    page.value = shown;
+    progress.value = null;
     exporting.value = false;
   }
 };
@@ -203,7 +259,7 @@ const download = async () => {
 
     <div class="builder__layout">
       <!-- Controls -->
-      <div class="builder__controls">
+      <div class="builder__controls" :class="{ 'is-locked': exporting }" :inert="exporting || undefined">
         <p v-if="saveFailed" class="preview-error" role="alert">{{ t("poster.saveFailed") }}</p>
 
         <PosterSection :title="t('poster.styles', { n: styles.list.length })">
@@ -267,6 +323,12 @@ const download = async () => {
                 </span>
               </template>
             </PosterChoice>
+            <PosterRange
+              v-model="look.layout.perPage"
+              :label="t('poster.perPage')"
+              :range="POSTER_RANGES.perPage"
+              unit=""
+            />
             <PosterChoice
               v-model="look.layout.columns"
               :legend="t('poster.columns')"
@@ -405,55 +467,58 @@ const download = async () => {
           </div>
 
           <ol v-else class="list">
-            <li
-              v-for="(item, i) in items"
-              :key="item.id"
-              class="row"
-              :class="{ 'row--failed': failed.has(item.id) }"
-            >
-              <span class="row__n">{{ i + 1 }}</span>
-              <img :src="posterImageSrc(item.primaryImage)" alt="" class="row__thumb" />
-              <div class="row__body">
-                <p class="row__name" :title="item.name">{{ item.name }}</p>
-                <textarea
-                  :value="item.label"
-                  rows="1"
-                  class="row__label"
-                  :placeholder="posterDefaultLabel(item)"
-                  :aria-label="t('poster.labelAria', { name: item.name })"
-                  @input="setLabel(item.id, $event.target.value)"
-                />
-                <p v-if="failed.has(item.id)" class="row__error">{{ t("poster.imageFailed") }}</p>
-              </div>
-              <div class="row__actions">
-                <button
-                  type="button"
-                  class="icon-btn"
-                  :disabled="i === 0"
-                  :aria-label="t('poster.moveUp', { name: item.name })"
-                  @click="move(i, -1)"
-                >
-                  <UIcon name="i-heroicons-chevron-up-20-solid" size="20" />
-                </button>
-                <button
-                  type="button"
-                  class="icon-btn"
-                  :disabled="i === items.length - 1"
-                  :aria-label="t('poster.moveDown', { name: item.name })"
-                  @click="move(i, 1)"
-                >
-                  <UIcon name="i-heroicons-chevron-down-20-solid" size="20" />
-                </button>
-                <button
-                  type="button"
-                  class="icon-btn icon-btn--remove"
-                  :aria-label="t('poster.remove', { name: item.name })"
-                  @click="remove(item.id)"
-                >
-                  <UIcon name="i-heroicons-x-mark-20-solid" size="20" />
-                </button>
-              </div>
-            </li>
+            <template v-for="(item, i) in items" :key="item.id">
+              <li v-if="startsPage(i)" class="list__page">
+                {{ t("poster.pageStart", { page: i / look.layout.perPage + 1 }) }}
+              </li>
+              <li
+                class="row"
+                :class="{ 'row--failed': failed.has(item.id) }"
+              >
+                <span class="row__n">{{ i + 1 }}</span>
+                <img :src="posterImageSrc(item.primaryImage)" alt="" class="row__thumb" />
+                <div class="row__body">
+                  <p class="row__name" :title="item.name">{{ item.name }}</p>
+                  <textarea
+                    :value="item.label"
+                    rows="1"
+                    class="row__label"
+                    :placeholder="posterDefaultLabel(item)"
+                    :aria-label="t('poster.labelAria', { name: item.name })"
+                    @input="setLabel(item.id, $event.target.value)"
+                  />
+                  <p v-if="failed.has(item.id)" class="row__error">{{ t("poster.imageFailed") }}</p>
+                </div>
+                <div class="row__actions">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    :disabled="i === 0"
+                    :aria-label="t('poster.moveUp', { name: item.name })"
+                    @click="move(i, -1)"
+                  >
+                    <UIcon name="i-heroicons-chevron-up-20-solid" size="20" />
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    :disabled="i === items.length - 1"
+                    :aria-label="t('poster.moveDown', { name: item.name })"
+                    @click="move(i, 1)"
+                  >
+                    <UIcon name="i-heroicons-chevron-down-20-solid" size="20" />
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-btn icon-btn--remove"
+                    :aria-label="t('poster.remove', { name: item.name })"
+                    @click="remove(item.id)"
+                  >
+                    <UIcon name="i-heroicons-x-mark-20-solid" size="20" />
+                  </button>
+                </div>
+              </li>
+            </template>
           </ol>
           <div v-if="items.length" class="mt-3 flex items-start justify-between gap-3">
             <p class="field__hint">{{ t("poster.labelHint") }}</p>
@@ -476,10 +541,11 @@ const download = async () => {
             }}
           </p>
           <button
+            v-if="current.pages === 1"
             type="button"
             class="btn btn--navy"
             :disabled="!items.length || exporting"
-            @click="download"
+            @click="download()"
           >
             <UIcon
               :name="exporting ? 'i-svg-spinners-180-ring' : 'i-iconamoon-download-bold'"
@@ -488,6 +554,25 @@ const download = async () => {
             />
             {{ exporting ? t("poster.exporting") : t("poster.download") }}
           </button>
+          <div v-else class="preview-bar__downloads">
+            <button type="button" class="btn btn--line" :disabled="exporting" @click="download()">
+              {{ t("poster.downloadPage") }}
+            </button>
+            <button type="button" class="btn btn--navy" :disabled="exporting" @click="download(true)">
+              <UIcon
+                :name="exporting ? 'i-svg-spinners-180-ring' : 'i-iconamoon-download-bold'"
+                size="18"
+                aria-hidden="true"
+              />
+              <span aria-live="polite">{{
+                progress
+                  ? t("poster.making", { page: progress.page, pages: progress.pages })
+                  : exporting
+                    ? t("poster.exporting")
+                    : t("poster.downloadAll")
+              }}</span>
+            </button>
+          </div>
           <button type="button" class="text-btn lg:hidden" @click="largePreview = !largePreview">
             {{ largePreview ? t("poster.previewSmaller") : t("poster.previewLarger") }}
           </button>
@@ -497,39 +582,64 @@ const download = async () => {
           {{ t("poster.imagesFailed", { n: failedCount }) }}
         </p>
 
-        <div ref="frame" class="preview-frame">
-          <div class="preview-box" :style="scaledBox" @click="onPreviewClick">
-            <div class="preview-clip">
-              <div class="preview-scale" :style="{ transform: `scale(${scale})` }">
-                <ClientOnly>
-                  <PosterCanvas
-                    ref="poster"
-                    :items="items"
-                    :title="fields.title"
-                    :subtitle="fields.subtitle"
-                    :footer="fields.footer"
-                    :credit="fields.credit"
-                    :width="size.width"
-                    :height="size.height"
-                    :look="look"
-                    :picture="backgroundUrl"
-                    :elements="elements"
-                    :picture-urls="pictureUrls"
-                    @image-error="onImageError"
-                    @measure="boxes = $event"
-                  />
-                </ClientOnly>
+        <div class="preview-stage" :inert="exporting || undefined">
+          <nav v-if="current.pages > 1" class="pager" :aria-label="t('poster.pagesAria')">
+            <button
+              type="button"
+              class="icon-btn"
+              :disabled="current.page === 1"
+              :aria-label="t('poster.pagePrevious')"
+              @click="page = current.page - 1"
+            >
+              <UIcon name="i-heroicons-chevron-left-20-solid" size="20" />
+            </button>
+            <p class="pager__text" aria-live="polite">
+              {{ t("poster.pageOf", { page: current.page, pages: current.pages }) }}
+            </p>
+            <button
+              type="button"
+              class="icon-btn"
+              :disabled="current.page === current.pages"
+              :aria-label="t('poster.pageNext')"
+              @click="page = current.page + 1"
+            >
+              <UIcon name="i-heroicons-chevron-right-20-solid" size="20" />
+            </button>
+          </nav>
+          <div ref="frame" class="preview-frame">
+            <div class="preview-box" :style="scaledBox" @click="onPreviewClick">
+              <div class="preview-clip">
+                <div class="preview-scale" :style="{ transform: `scale(${scale})` }">
+                  <ClientOnly>
+                    <PosterCanvas
+                      ref="poster"
+                      :items="current.items"
+                      :title="fields.title"
+                      :subtitle="fields.subtitle"
+                      :footer="fields.footer"
+                      :credit="fields.credit"
+                      :width="size.width"
+                      :height="size.height"
+                      :look="look"
+                      :picture="backgroundUrl"
+                      :elements="elements"
+                      :picture-urls="pictureUrls"
+                      @image-error="onImageError"
+                      @measure="boxes = $event"
+                    />
+                  </ClientOnly>
+                </div>
               </div>
+              <PosterElementLayer
+                v-model:selected="selected"
+                :elements="elements"
+                :boxes="boxes"
+                :size="size"
+                :scale="scale"
+                @change="changeElement"
+                @remove="removeElement"
+              />
             </div>
-            <PosterElementLayer
-              v-model:selected="selected"
-              :elements="elements"
-              :boxes="boxes"
-              :size="size"
-              :scale="scale"
-              @change="changeElement"
-              @remove="removeElement"
-            />
           </div>
         </div>
       </div>
@@ -637,6 +747,9 @@ const download = async () => {
 .list {
   @apply flex flex-col gap-2;
 }
+.list__page {
+  @apply mt-2 flex items-center gap-3 text-[13px] font-semibold text-muted first:mt-0 after:h-px after:flex-1 after:bg-gold-line dark:text-night-muted dark:after:bg-midnight-line;
+}
 .row {
   @apply flex items-start gap-3 rounded-2xl border border-transparent bg-field p-2.5 dark:bg-midnight;
 }
@@ -679,6 +792,24 @@ const download = async () => {
 }
 .preview-bar__meta {
   @apply text-[14px] tabular-nums text-muted dark:text-night-muted max-lg:w-full;
+}
+.preview-bar__downloads {
+  @apply flex flex-wrap gap-2;
+}
+.builder__preview--compact .preview-bar__downloads {
+  @apply max-lg:flex-col max-lg:items-stretch;
+}
+.is-locked {
+  @apply opacity-60;
+}
+.preview-stage {
+  @apply flex min-w-0 flex-col gap-2;
+}
+.pager {
+  @apply flex items-center justify-center gap-1;
+}
+.pager__text {
+  @apply whitespace-nowrap text-[14px] font-medium tabular-nums text-navy dark:text-night-text;
 }
 .preview-frame {
   @apply flex w-full justify-center;

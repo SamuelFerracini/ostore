@@ -48,6 +48,8 @@ export const PHOTO_TILE_COLOR = "#f7f7f7";
 // Slider limits, shared by the controls and the check on saved values.
 // Pixels on the full-size poster, except the ones marked %.
 export const POSTER_RANGES = {
+  // Products on one page.
+  perPage: { min: 1, max: 24 },
   title: { min: 40, max: 160 },
   subtitle: { min: 20, max: 80 },
   // % of the automatic size, which gets smaller as rows are added.
@@ -88,6 +90,11 @@ const range = (value, { min, max }) => ({
   ok: (v) => Number.isFinite(v) && v >= min && v <= max,
 });
 
+const wholeRange = (value, limits) => {
+  const { ok } = range(value, limits);
+  return { value, ok: (v) => Number.isInteger(v) && ok(v) };
+};
+
 const textRules = (name, size, weight, textColor, align) => ({
   font: choice("kanit", Object.keys(POSTER_FONTS)),
   weight: choice(weight, POSTER_WEIGHTS),
@@ -107,6 +114,7 @@ const STYLE_RULES = {
   },
   credit: textRules("credit", 24, "regular", "#7a6a70", "right"),
   layout: {
+    perPage: wholeRange(12, POSTER_RANGES.perPage),
     columns: choice(3, POSTER_COLUMNS),
     gap: range(100, POSTER_RANGES.gap),
     pagePadding: range(100, POSTER_RANGES.pagePadding),
