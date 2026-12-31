@@ -186,6 +186,8 @@ export default {
   "products.included": "Price includes gift box and bag",
   "products.receipt": "Message us if you need a receipt",
   "products.authenticShort": "Authentic from Australia · Gift box and bag included",
+  "products.selectAll": "Select all ({n})",
+  "products.unselectAll": "Unselect all ({n})",
   "poster.pickAria": "Add {name} to the poster",
   "poster.barAria": "Poster selection",
   "poster.count": "Poster ({n})",

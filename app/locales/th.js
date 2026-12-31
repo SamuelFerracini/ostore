@@ -186,6 +186,8 @@ export default {
   "products.included": "ราคารวมกล่องและถุงแล้ว",
   "products.receipt": "ต้องการใบเสร็จ ทักสอบถามได้",
   "products.authenticShort": "ของแท้จากออสเตรเลีย · ราคารวมกล่องและถุงแล้ว",
+  "products.selectAll": "เลือกทั้งหมด ({n})",
+  "products.unselectAll": "ยกเลิกทั้งหมด ({n})",
   "poster.pickAria": "เลือก {name} ลงโปสเตอร์",
   "poster.barAria": "สินค้าที่เลือกลงโปสเตอร์",
   "poster.count": "โปสเตอร์ ({n})",

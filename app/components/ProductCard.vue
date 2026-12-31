@@ -251,7 +251,7 @@ const onCta = (product) => {
             aria-hidden="true"
           />
           <span v-if="poster.isSelected(product.id)" class="poster-pick__n">{{
-            poster.items.value.findIndex((p) => p.id === product.id) + 1
+            poster.positions.value.get(product.id)
           }}</span>
         </button>
 

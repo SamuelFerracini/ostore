@@ -57,7 +57,11 @@ export const usePosterSelection = () => {
 
   const save = () => persist(items.value);
 
-  const isSelected = (id) => items.value.some((p) => p.id === id);
+  // Picked product id -> its place in the pick, from 1. One lookup shared by
+  // every card, so a long list does not scan the picks once per card.
+  const positions = computed(() => new Map(items.value.map((p, i) => [p.id, i + 1])));
+
+  const isSelected = (id) => positions.value.has(id);
 
   const toggle = (product) => {
     if (!product || product.id == null) return;
@@ -69,6 +73,23 @@ export const usePosterSelection = () => {
 
   const remove = (id) => {
     items.value = items.value.filter((p) => p.id !== id);
+    save();
+  };
+
+  // Adds the ones not picked yet, after the existing picks.
+  const addMany = (products) => {
+    const seen = new Set(positions.value.keys());
+    const added = products.filter((p) => p?.id != null && !seen.has(p.id) && seen.add(p.id));
+    if (!added.length) return;
+    items.value = [...items.value, ...added.map(toRecord)];
+    save();
+  };
+
+  const removeMany = (ids) => {
+    const gone = new Set(ids);
+    const next = items.value.filter((p) => !gone.has(p.id));
+    if (next.length === items.value.length) return;
+    items.value = next;
     save();
   };
 
@@ -95,5 +116,18 @@ export const usePosterSelection = () => {
 
   const count = computed(() => items.value.length);
 
-  return { items, count, loaded, isSelected, toggle, remove, move, setLabel, clear };
+  return {
+    items,
+    count,
+    loaded,
+    positions,
+    isSelected,
+    toggle,
+    addMany,
+    remove,
+    removeMany,
+    move,
+    setLabel,
+    clear,
+  };
 };
