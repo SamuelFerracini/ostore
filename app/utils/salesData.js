@@ -424,3 +424,19 @@ export const exportReminder = ({ customers, orders, changedAt, exportedAt }, now
   const changed = !!changedAt && Date.parse(changedAt) > Date.parse(exportedAt);
   return changed && now - Date.parse(exportedAt) > WEEK ? "old" : "";
 };
+
+// --- Names ---
+
+// The two costs the list starts with follow the language until renamed.
+export const costName = ({ id, name }, t) =>
+  DEFAULT_COSTS.some((c) => c.id === id && c.name === name) ? t(`sales.cost.${id}`) : name;
+
+// "31 Dec 2026", or the Thai form with the Buddhist year.
+export const showDay = (day, locale) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(locale === "th" ? "th-TH" : "en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
