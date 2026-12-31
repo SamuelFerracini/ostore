@@ -142,24 +142,24 @@ Charts, best sellers, customer-facing receipts, sync between devices, exchange-r
 
 ## Done when
 
-- [ ] `/admin/sales` works in admin mode and is blocked outside it, and the admin can reach it from a visible link.
+- [x] `/admin/sales` works in admin mode and is blocked outside it, and the admin can reach it from a visible link.
 
-- [ ] A customer and an order with several products can be created, edited, and found again after a reload.
+- [x] A customer and an order with several products can be created, edited, and found again after a reload.
 
-- [ ] Logging the 30% deposit and then the 70% balance moves the order from unpaid to deposit paid to paid, and the owed amount is right at each step.
+- [x] Logging the 30% deposit and then the 70% balance moves the order from unpaid to deposit paid to paid, and the owed amount is right at each step.
 
-- [ ] Extra costs can be added, edited and removed. They show as columns and lower profit, and never change what the customer owes.
+- [x] Extra costs can be added, edited and removed. They show as columns and lower profit, and never change what the customer owes.
 
-- [ ] Changing a cost setting leaves existing orders as they were until "Use current costs" is pressed.
+- [x] Changing a cost setting leaves existing orders as they were until "Use current costs" is pressed.
 
-- [ ] Columns can be hidden and shown in both tables, the choice survives a reload, and totals do not change when a column is hidden.
+- [x] Columns can be hidden and shown in both tables, the choice survives a reload, and totals do not change when a column is hidden.
 
-- [ ] The four top numbers match the orders, with cancelled orders left out.
+- [x] The four top numbers match the orders, with cancelled orders left out.
 
-- [ ] Export, then clearing storage, then import brings everything back, cost settings and column choices included. A bad file changes nothing.
+- [x] Export, then clearing storage, then import brings everything back, cost settings and column choices included. A bad file changes nothing.
 
-- [ ] Money math, extra costs, status, numbers, stored-data checks and import checks live in pure JS with tests in `tests/`, and `npm test` passes.
+- [x] Money math, extra costs, status, numbers, stored-data checks and import checks live in pure JS with tests in `tests/`, and `npm test` passes.
 
-- [ ] `npm run build` passes.
+- [x] `npm run build` passes.
 
-- [ ] The page was checked in Chrome at phone and desktop widths, in light and dark mode, in English and Thai.
+- [x] The page was checked in Chrome at phone and desktop widths, in light and dark mode, in English and Thai.

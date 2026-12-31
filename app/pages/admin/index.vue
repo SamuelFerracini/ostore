@@ -41,6 +41,12 @@ const submit = async () => {
       >
         {{ t("admin.login.products") }}
       </NuxtLink>
+      <NuxtLink
+        to="/admin/sales"
+        class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-gold-line px-6 text-[15px] font-semibold text-navy transition hover:bg-gold-soft dark:border-gold/30 dark:text-night-text dark:hover:bg-gold/10"
+      >
+        {{ t("admin.login.sales") }}
+      </NuxtLink>
       <button
         type="button"
         class="inline-flex min-h-[46px] items-center justify-center rounded-full border border-gold-line px-6 text-[15px] font-semibold text-navy transition hover:bg-gold-soft dark:border-gold/30 dark:text-night-text dark:hover:bg-gold/10"
