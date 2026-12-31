@@ -225,7 +225,7 @@ export default {
   "poster.imageFailed": "Image did not load",
   "poster.imagesFailed": "{n} product image did not load. Remove it or reload the page. | {n} product images did not load. Remove them or reload the page.",
   "poster.downloadPage": "Download this page",
-  "poster.downloadAll": "Download all pages",
+  "poster.downloadAll": "Download all pages (ZIP)",
   "poster.making": "Making {page} of {pages}",
   "poster.pageImagesFailed": "Page {page}: {n} product image did not load. Remove it or reload the page. | Page {page}: {n} product images did not load. Remove them or reload the page.",
   "poster.exportFailed": "PNG export failed: {msg}",

@@ -199,7 +199,7 @@ const saveFile = (blob, name) => {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
 
-// Saves the page in view, or every page one after another. Each page is drawn
+// Saves the page in view as a PNG, or every page in one ZIP. Each page is drawn
 // in the preview first, so the controls are locked while this runs.
 const download = async (all = false) => {
   if (!poster.value || exporting.value || !items.value.length) return;
@@ -216,6 +216,9 @@ const download = async (all = false) => {
     }
     const date = new Date().toISOString().slice(0, 10);
     const list = all ? Array.from({ length: pages }, (_, i) => i + 1) : [viewing];
+    const { width, height } = size.value;
+    const file = { size: fields.size, width, height, date, pages };
+    const made = [];
     for (const n of list) {
       if (all) progress.value = { page: n, pages };
       page.value = n;
@@ -235,10 +238,14 @@ const download = async (all = false) => {
       }
       const blob = await renderPng(node);
       if (closed) return;
-      const { width, height } = size.value;
-      saveFile(blob, posterFileName({ size: fields.size, width, height, date, page: n, pages }));
-      // Browsers can drop downloads that start too close together.
-      if (all) await new Promise((resolve) => setTimeout(resolve, 500));
+      const name = posterFileName({ ...file, page: n });
+      if (!all) saveFile(blob, name);
+      else made.push({ name, data: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    // One file, so the browser asks once.
+    if (all && !closed) {
+      const zip = new Blob(zipParts(made), { type: "application/zip" });
+      saveFile(zip, posterFileName({ ...file, pages: 1 }).replace(/png$/, "zip"));
     }
   } catch (e) {
     exportError.value = t("poster.exportFailed", { msg: e?.message || String(e) });

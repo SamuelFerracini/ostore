@@ -225,7 +225,7 @@ export default {
   "poster.imageFailed": "โหลดรูปไม่สำเร็จ",
   "poster.imagesFailed": "โหลดรูปสินค้าไม่สำเร็จ {n} รูป ลบออกหรือรีโหลดหน้า",
   "poster.downloadPage": "ดาวน์โหลดหน้านี้",
-  "poster.downloadAll": "ดาวน์โหลดทุกหน้า",
+  "poster.downloadAll": "ดาวน์โหลดทุกหน้า (ZIP)",
   "poster.making": "กำลังสร้าง {page} จาก {pages}",
   "poster.pageImagesFailed": "หน้า {page}: โหลดรูปสินค้าไม่สำเร็จ {n} รูป ลบออกหรือรีโหลดหน้า",
   "poster.exportFailed": "สร้าง PNG ไม่สำเร็จ: {msg}",
