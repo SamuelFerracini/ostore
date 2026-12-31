@@ -87,6 +87,8 @@ onMounted(() => {
   );
 });
 onBeforeUnmount(() => labelObserver?.disconnect());
+// For the export: the observer reports late, and not at all in a hidden tab.
+defineExpose({ measureLabels });
 
 const grid = computed(() =>
   posterGrid({

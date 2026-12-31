@@ -128,6 +128,12 @@ const failedCount = computed(
 const poster = ref(null);
 const exporting = ref(false);
 const exportError = ref("");
+// { page, pages } while "Download all pages" runs.
+const progress = ref(null);
+let closed = false;
+onBeforeUnmount(() => {
+  closed = true;
+});
 
 const waitForAssets = async (root) => {
   await document.fonts.ready;
@@ -143,64 +149,102 @@ const waitForAssets = async (root) => {
   );
   await Promise.all([...new Set(inUse)].map((font) => document.fonts.load(font, sample)));
   const imgs = [...root.querySelectorAll("img")];
-  await Promise.all(
-    imgs.map((img) =>
-      img.complete
-        ? Promise.resolve()
-        : new Promise((resolve) => {
-            img.addEventListener("load", resolve, { once: true });
-            img.addEventListener("error", resolve, { once: true });
-          }),
-    ),
-  );
-  await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
-  // A font that just loaded changes the label sizes: let the grid settle.
+  do {
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.addEventListener("load", resolve, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+            }),
+      ),
+    );
+    await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+    // A photo without a see-through version falls back to the usual one.
+    await nextTick();
+  } while (imgs.some((img) => !img.complete));
+  // A font that just loaded changes the label sizes: measure them now and let
+  // the grid settle.
+  poster.value?.measureLabels();
   await new Promise((resolve) => setTimeout(resolve, 100));
   return imgs.filter((img) => !img.naturalWidth).length;
 };
 
-const download = async () => {
-  const node = poster.value?.$el;
-  if (!node || exporting.value || !items.value.length) return;
+const renderPng = (node) =>
+  domToBlob(node, {
+    width: size.value.width,
+    height: size.value.height,
+    scale: 1,
+    type: "image/png",
+    backgroundColor: look.background.color,
+    // The copy gets each computed width cut to two decimals, which can push
+    // the last word of a price or badge onto a second line. Let them size
+    // themselves.
+    onCloneEachNode: (el) => {
+      if (el.classList?.contains("poster__label") || el.classList?.contains("poster__badge")) {
+        el.style.width = "max-content";
+      }
+    },
+  });
+
+const saveFile = (blob, name) => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+};
+
+// Saves the page in view, or every page one after another. Each page is drawn
+// in the preview first, so the controls are locked while this runs.
+const download = async (all = false) => {
+  if (!poster.value || exporting.value || !items.value.length) return;
   exporting.value = true;
   exportError.value = "";
+  selected.value = null;
+  const viewing = current.value.page;
+  const { pages } = current.value;
+  let shown = viewing;
   try {
     if (!(await picturesReady())) {
       exportError.value = t("poster.picture.failed");
       return;
     }
-    const missing = await waitForAssets(node);
-    if (missing) {
-      exportError.value = t("poster.imagesFailed", { n: missing });
-      return;
+    const date = new Date().toISOString().slice(0, 10);
+    const list = all ? Array.from({ length: pages }, (_, i) => i + 1) : [viewing];
+    for (const n of list) {
+      if (all) progress.value = { page: n, pages };
+      page.value = n;
+      await nextTick();
+      if (closed) return;
+      const node = poster.value.$el;
+      const missing = await waitForAssets(node);
+      if (closed) return;
+      if (missing) {
+        // Stay on the page with the problem.
+        shown = n;
+        exportError.value =
+          pages > 1
+            ? t("poster.pageImagesFailed", { n: missing, page: n })
+            : t("poster.imagesFailed", { n: missing });
+        return;
+      }
+      const blob = await renderPng(node);
+      if (closed) return;
+      const { width, height } = size.value;
+      saveFile(blob, posterFileName({ size: fields.size, width, height, date, page: n, pages }));
+      // Browsers can drop downloads that start too close together.
+      if (all) await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    const blob = await domToBlob(node, {
-      width: size.value.width,
-      height: size.value.height,
-      scale: 1,
-      type: "image/png",
-      backgroundColor: look.background.color,
-      // The copy gets each computed width cut to two decimals, which can push
-      // the last word of a price or badge onto a second line. Let them size
-      // themselves.
-      onCloneEachNode: (el) => {
-        if (el.classList?.contains("poster__label") || el.classList?.contains("poster__badge")) {
-          el.style.width = "max-content";
-        }
-      },
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const stamp = new Date().toISOString().slice(0, 10);
-    a.href = url;
-    a.download = `poster-${fields.size}-${size.value.width}x${size.value.height}-${stamp}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
   } catch (e) {
     exportError.value = t("poster.exportFailed", { msg: e?.message || String(e) });
   } finally {
+    page.value = shown;
+    progress.value = null;
     exporting.value = false;
   }
 };
@@ -215,7 +259,7 @@ const download = async () => {
 
     <div class="builder__layout">
       <!-- Controls -->
-      <div class="builder__controls">
+      <div class="builder__controls" :class="{ 'is-locked': exporting }" :inert="exporting || undefined">
         <p v-if="saveFailed" class="preview-error" role="alert">{{ t("poster.saveFailed") }}</p>
 
         <PosterSection :title="t('poster.styles', { n: styles.list.length })">
@@ -497,10 +541,11 @@ const download = async () => {
             }}
           </p>
           <button
+            v-if="current.pages === 1"
             type="button"
             class="btn btn--navy"
             :disabled="!items.length || exporting"
-            @click="download"
+            @click="download()"
           >
             <UIcon
               :name="exporting ? 'i-svg-spinners-180-ring' : 'i-iconamoon-download-bold'"
@@ -509,6 +554,25 @@ const download = async () => {
             />
             {{ exporting ? t("poster.exporting") : t("poster.download") }}
           </button>
+          <div v-else class="preview-bar__downloads">
+            <button type="button" class="btn btn--line" :disabled="exporting" @click="download()">
+              {{ t("poster.downloadPage") }}
+            </button>
+            <button type="button" class="btn btn--navy" :disabled="exporting" @click="download(true)">
+              <UIcon
+                :name="exporting ? 'i-svg-spinners-180-ring' : 'i-iconamoon-download-bold'"
+                size="18"
+                aria-hidden="true"
+              />
+              <span aria-live="polite">{{
+                progress
+                  ? t("poster.making", { page: progress.page, pages: progress.pages })
+                  : exporting
+                    ? t("poster.exporting")
+                    : t("poster.downloadAll")
+              }}</span>
+            </button>
+          </div>
           <button type="button" class="text-btn lg:hidden" @click="largePreview = !largePreview">
             {{ largePreview ? t("poster.previewSmaller") : t("poster.previewLarger") }}
           </button>
@@ -518,7 +582,7 @@ const download = async () => {
           {{ t("poster.imagesFailed", { n: failedCount }) }}
         </p>
 
-        <div class="preview-stage">
+        <div class="preview-stage" :inert="exporting || undefined">
           <nav v-if="current.pages > 1" class="pager" :aria-label="t('poster.pagesAria')">
             <button
               type="button"
@@ -728,6 +792,15 @@ const download = async () => {
 }
 .preview-bar__meta {
   @apply text-[14px] tabular-nums text-muted dark:text-night-muted max-lg:w-full;
+}
+.preview-bar__downloads {
+  @apply flex flex-wrap gap-2;
+}
+.builder__preview--compact .preview-bar__downloads {
+  @apply max-lg:flex-col max-lg:items-stretch;
+}
+.is-locked {
+  @apply opacity-60;
 }
 .preview-stage {
   @apply flex min-w-0 flex-col gap-2;

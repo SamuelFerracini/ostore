@@ -10,3 +10,10 @@ export const posterPage = (items, page, perPage) => {
   const start = (n - 1) * perPage;
   return { page: n, pages, start, items: items.slice(start, start + perPage) };
 };
+
+// poster-feed-1080x1350-2026-12-31.png, with "-page-03" before .png when there
+// are several pages. Zeros keep the files of one export in page order.
+export const posterFileName = ({ size, width, height, date, page, pages }) => {
+  const suffix = pages > 1 ? `-page-${String(page).padStart(String(pages).length, "0")}` : "";
+  return `poster-${size}-${width}x${height}-${date}${suffix}.png`;
+};

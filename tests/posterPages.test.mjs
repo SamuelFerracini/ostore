@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { posterPage } from "../app/utils/posterPages.js";
+import { posterFileName, posterPage } from "../app/utils/posterPages.js";
 
 const picks = (n) => Array.from({ length: n }, (_, i) => i + 1);
 
@@ -23,4 +23,10 @@ test("a page out of range gives the nearest one", () => {
   for (const [asked, got] of [[0, 1], [-3, 1], [4, 3], [99, 3], [NaN, 1]]) {
     assert.equal(posterPage(picks(30), asked, 12).page, got);
   }
+});
+
+test("a file name has the page number only when there are several pages", () => {
+  const file = { size: "feed", width: 1080, height: 1350, date: "2026-01-02" };
+  assert.equal(posterFileName({ ...file, page: 1, pages: 1 }), "poster-feed-1080x1350-2026-01-02.png");
+  assert.equal(posterFileName({ ...file, page: 3, pages: 23 }), "poster-feed-1080x1350-2026-01-02-page-03.png");
 });

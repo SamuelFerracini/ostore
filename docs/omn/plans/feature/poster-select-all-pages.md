@@ -70,14 +70,14 @@ Use Claude in Chrome to check the pages on your own dev server, started from thi
 
 ## Done when
 
-- [ ] `npm test` passes, with new tests for page splitting (exact multiple, remainder, empty, out-of-range page) and for the page-size default and limits.
+- [x] `npm test` passes, with new tests for page splitting (exact multiple, remainder, empty, out-of-range page) and for the page-size default and limits.
 
-- [ ] In Chrome: select all on a category picks its full total without scrolling; unselect all leaves picks from another category and their labels untouched; the same works with a price filter and a search.
+- [x] In Chrome: select all on a category picks its full total without scrolling; unselect all leaves picks from another category and their labels untouched; the same works with a price filter and a search.
 
-- [ ] In Chrome: 30 picks give pages of 12, 12 and 6. Changing the page size updates them, and the value survives a reload.
+- [x] In Chrome: 30 picks give pages of 12, 12 and 6. Changing the page size updates them, and the value survives a reload.
 
 - [ ] "Download all pages" on those 30 picks saves 3 correct PNGs, each with its own products. "Download this page" saves only the current one.
 
-- [ ] The page controls work at desktop and phone width, in light and dark mode.
+- [x] The page controls work at desktop and phone width, in light and dark mode.
 
-- [ ] With admin mode off, the products page looks the same as before.
+- [x] With admin mode off, the products page looks the same as before.
